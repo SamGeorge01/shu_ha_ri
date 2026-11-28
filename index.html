@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>shu . ha . ri — architecture studio</title>
-  <meta name="description" content="shu.ha.ri architecture studio. Founded by Abin Thomas. Learn. Experiment. Transcend. Bespoke modern architectural residences across Kerala, Calicut, Kattappana, and Thiruvananthapuram.">
+  <meta name="description" content="shu.ha.ri architecture studio. Founded by Abin Thomas. Learn. Experiment. Transcend. Bespoke modern architectural residences from our studio in Calicut.">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 
   <!-- Cross-device Web App Meta -->
@@ -14,8 +14,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
 
+  <!-- Automatic Local Day/Night Theme Initialization (Timezone-aware, zero FOUC) -->
+  <script src="js/theme.js?v=1.0.0"></script>
+
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=2.2.0">
+  <link rel="stylesheet" href="css/style.css?v=2.3.0">
   <link rel="stylesheet" href="css/components.css?v=2.2.0">
   <!-- Critical Mobile-First Layout Guard (Protects against any cache or timing delays) -->
   <style>
@@ -74,21 +77,18 @@
     <header class="site-header">
       <div class="header-container">
         <!-- Studio Logo -->
-        <a href="#" class="brand-link" aria-label="shu.ha.ri architecture studio">
+        <a href="index.html" class="brand-link" aria-label="shu.ha.ri architecture studio">
           <img src="assets/brand/logo-dark.png" alt="shu.ha.ri architecture studio" class="brand-logo-img dark-logo">
           <img src="assets/brand/logo-light.png" alt="shu.ha.ri architecture studio" class="brand-logo-img light-logo">
         </a>
 
         <!-- Desktop & Mobile Navigation Menu -->
         <ul class="nav-menu" id="navMenu">
-          <li><a href="#works" class="nav-link">Works</a></li>
-          <li><a href="#philosophy" class="nav-link">Philosophy</a></li>
-          <li><a href="#ethos" class="nav-link">Ethos</a></li>
-          <li><a href="#founder" class="nav-link">Founder</a></li>
-          <li><a href="#disciplines" class="nav-link">Disciplines</a></li>
-          <li><a href="#materials" class="nav-link">Materiality</a></li>
-          <li><a href="#inquiry" class="nav-link">Contact</a></li>
-          
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="work.html" class="nav-link">Work</a></li>
+          <li><a href="founder.html" class="nav-link">Founder</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+
           <!-- Dedicated Mobile Drawer Quick Actions -->
           <li class="mobile-drawer-footer">
             <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20would%20like%20to%20inquire%20about%20an%20architectural%20commission%20with%20shu.ha.ri." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal mobile-drawer-cta">
@@ -97,9 +97,9 @@
               </svg>
               <span>WhatsApp (+91 9113947440)</span>
             </a>
-            <a href="#inquiry" class="btn-inquire-cta mobile-drawer-cta">Commission Studio</a>
+            <a href="contact.html" class="btn-inquire-cta mobile-drawer-cta">Commission Studio</a>
             <div class="mono-tag" style="text-align: center; margin-top: 6px; font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.12em;">
-              CALICUT · KATTAPPANA · THIRUVANANTHAPURAM
+              CALICUT
             </div>
           </li>
         </ul>
@@ -132,7 +132,7 @@
             <span>WhatsApp</span>
           </a>
 
-          <a href="#inquiry" class="btn-inquire-cta desktop-header-cta">Inquire</a>
+          <a href="contact.html" class="btn-inquire-cta desktop-header-cta">Inquire</a>
 
           <!-- Mobile Nav Hamburger Toggle -->
           <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
@@ -148,16 +148,14 @@
 
     <main>
       <!-- ====================================================================
-           HERO SECTION
+           HERO SECTION (HOME)
            ==================================================================== -->
       <section class="hero-section container" id="hero">
         <div class="hero-statement-wrap">
           <div class="hero-motto-badge">
             <span class="mono-tag">Architecture Studio</span>
             <span class="hero-motto-dot"></span>
-            <span class="mono-tag">守 · 破 · 離</span>
-            <span class="hero-motto-dot"></span>
-            <span class="mono-tag">Calicut · Kerala</span>
+            <span class="mono-tag">Calicut</span>
           </div>
 
           <h1 class="hero-headline">
@@ -170,9 +168,9 @@
               An architectural design practice led by <strong>Abin Thomas</strong>. We craft bespoke living monuments that dialogue with the land, sculpted from pure light, tectonic stone, and fearless imagination.
             </p>
             <p class="mono-tag" style="line-height: 1.9;">
-              PRACTICE BASED IN KERALA, INDIA<br>
-              STUDIOS: CALICUT · KATTAPPANA · THIRUVANANTHAPURAM<br>
-              COMMISSIONS ACROSS ALL KERALA
+              OFFICE: CALICUT, INDIA<br>
+              CWRDM ROAD, CHEVARAMBALAM<br>
+              BESPOKE ARCHITECTURAL COMMISSIONS
             </p>
           </div>
         </div>
@@ -188,7 +186,7 @@
           </div>
         </div>
 
-        <!-- Hero Footer Bar & Scroll Prompt -->
+        <!-- Hero Footer Bar & Explore Link -->
         <div class="hero-footer-bar">
           <div class="ruler-ticks" aria-hidden="true">
             <div class="ruler-tick tall"></div>
@@ -200,556 +198,16 @@
             <div class="ruler-tick tall"></div>
           </div>
 
-          <a href="#works" class="scroll-indicator">
+          <a href="work.html" class="scroll-indicator">
             <span>Explore Works</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           THE SHU-HA-RI PHILOSOPHY (3 PILLARS)
-           ==================================================================== -->
-      <section class="section philosophy-section" id="philosophy">
-        <div class="container">
-          <div class="section-header">
-            <span class="mono-tag">The Guiding Philosophy</span>
-            <h2 class="heading-h2">Three Stages of Spatial Mastery</h2>
-            <p class="text-subtle" style="max-width: 620px;">
-              Rooted in centuries of classical craft, our studio progresses through three fundamental stages on every commission.
-            </p>
-          </div>
-
-          <!-- Interactive Stage Selection Pills -->
-          <div class="stage-nav-pills" role="tablist">
-            <button class="stage-pill active" data-stage="shu" type="button">
-              <span class="kanji-char">守</span>
-              <span>Shu — Learn</span>
-            </button>
-            <button class="stage-pill" data-stage="ha" type="button">
-              <span class="kanji-char">破</span>
-              <span>Ha — Experiment</span>
-            </button>
-            <button class="stage-pill" data-stage="ri" type="button">
-              <span class="kanji-char">離</span>
-              <span>Ri — Transcend</span>
-            </button>
-          </div>
-
-          <!-- Philosophy Cards Container -->
-          <div class="philosophy-cards-container">
-            <!-- Card 1: SHU -->
-            <div class="philo-card highlight" data-stage="shu">
-              <span class="card-kanji-bg">守</span>
-              <div>
-                <h3 class="card-stage-title">Shu <span class="card-kanji-glyph">(守)</span></h3>
-                <div class="card-stage-verb">Learn & Master the Fundamentals</div>
-                <p class="card-description">
-                  This initial stage focuses on learning and mastering the fundamentals. We begin with profound respect for structural physics, solar geometry, material load tolerances, and classical architectural proportions.
-                </p>
-              </div>
-              <ul class="card-details-list">
-                <li>Topographic site & solar orientation</li>
-                <li>Pure material honesty & structural physics</li>
-                <li>Mastery of classical geometries</li>
-              </ul>
-            </div>
-
-            <!-- Card 2: HA -->
-            <div class="philo-card" data-stage="ha">
-              <span class="card-kanji-bg">破</span>
-              <div>
-                <h3 class="card-stage-title">Ha <span class="card-kanji-glyph">(破)</span></h3>
-                <div class="card-stage-verb">Experiment & Innovate Solutions</div>
-                <p class="card-description">
-                  Exploring possibilities & innovative solutions, experimenting with new approaches. Once fundamentals are mastered, we push boundaries—daring cantilevers, breaking conventional thresholds between indoor and nature, and contrasting raw stone with ethereal glass.
-                </p>
-              </div>
-              <ul class="card-details-list">
-                <li>Weightless cantilevers & glass integration</li>
-                <li>Dissolving boundaries between room and landscape</li>
-                <li>Custom architectural engineering</li>
-              </ul>
-            </div>
-
-            <!-- Card 3: RI -->
-            <div class="philo-card" data-stage="ri">
-              <span class="card-kanji-bg">離</span>
-              <div>
-                <h3 class="card-stage-title">Ri <span class="card-kanji-glyph">(離)</span></h3>
-                <div class="card-stage-verb">Transcend Conventional Thinking</div>
-                <p class="card-description">
-                  Transcend conventional thinking and create truly original and innovative designs. Free from dogma, the building ceases to be a mere structure and transforms into an enduring sanctuary of light, silence, and human transcendence.
-                </p>
-              </div>
-              <ul class="card-details-list">
-                <li>Bespoke spatial choreography</li>
-                <li>Timeless wabi-sabi atmosphere</li>
-                <li>Vision transformed into permanent reality</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           STUDIO ETHOS & EDITORIAL STATEMENT (Image 2)
-           ==================================================================== -->
-      <section class="section ethos-section" id="ethos">
-        <div class="container">
-          <div class="ethos-grid">
-            <!-- Quote Block from Image 2 -->
-            <div class="ethos-quote-block">
-              <span class="mono-tag">The Studio Ethos</span>
-              <p class="ethos-p1">
-                <span class="serif-italic">shu.ha.ri</span> — where we learn from experiences, experiment on executions and transcend your expectations.
-              </p>
-              <p class="ethos-p2">
-                Here, architectural excellence meets bold imagination resulting in bespoke, unparalleled designs.
-              </p>
-              <p class="ethos-p2">
-                Each project is approached with dedication to detail, ensuring every element—down to the final stone—reflects excellence and intent. This is where form meets function, and vision becomes reality.
-              </p>
-              <div class="mono-tag" style="color: var(--accent-gold);">
-                — SHU.HA.RI DESIGN PRINCIPLES
-              </div>
-            </div>
-
-            <!-- Visual Frame capturing Light, Wood & Shadow -->
-            <div class="ethos-visual-frame">
-              <img src="assets/images/interior_shadows.jpg" alt="Interiors tuned for light and shadow">
-              <div class="ethos-badge-floating">
-                <span class="mono-tag" style="color: var(--accent-gold);">Atmosphere</span>
-                <p style="font-size: 0.86rem; margin-top: 4px;">Tuned for natural daylight, oak joinery & lime-wash silence.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           FOUNDER PROFILE (Abin Thomas)
-           ==================================================================== -->
-      <section class="section founder-section" id="founder">
-        <div class="container">
-          <div class="section-header">
-            <span class="mono-tag">Studio Leadership</span>
-            <h2 class="heading-h2">The Mind Behind The Studio</h2>
-          </div>
-
-          <div class="founder-grid">
-            <!-- Founder Portrait -->
-            <div class="founder-photo-wrap">
-              <img src="assets/images/abin_thomas.jpg" alt="Abin Thomas — Founder" class="founder-photo-img">
-              <div class="founder-caption-tag">
-                <div>
-                  <div style="font-weight: 500; font-size: 0.95rem;">Abin Thomas</div>
-                  <div class="mono-tag" style="color: var(--accent-gold); font-size: 0.7rem;">Founder</div>
-                </div>
-                <div class="mono-tag" style="font-size: 0.7rem;">Kerala, India</div>
-              </div>
-            </div>
-
-            <!-- Editorial Bio & Philosophy -->
-            <div class="founder-bio-col">
-              <div class="founder-title-badge">
-                <span>Founder</span>
-                <span>·</span>
-                <span>shu.ha.ri design studio</span>
-              </div>
-
-              <h3 class="founder-name">Abin Thomas</h3>
-
-              <blockquote class="founder-quote">
-                "We don't impose buildings upon the earth. We study the soil, understand the climate, and craft honest architecture where form meets function, and vision becomes reality."
-              </blockquote>
-
-              <p class="text-subtle">
-                Leading the practice from Calicut, Abin Thomas approaches each commission with rigorous devotion to the philosophy of <em>Shu-Ha-Ri</em>. Under his direction, the studio undertakes bespoke residences and experimental pavilions across all districts of Kerala, focusing on spatial purity, tropical ventilation, and tactile stone masonry.
-              </p>
-
-              <p class="text-subtle">
-                From cliffside infinity residences to introverted courtyard sanctuaries, every project is treated as an individual piece of architectural art—crafted down to the final stone.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           SELECTED WORKS / PORTFOLIO
-           ==================================================================== -->
-      <section class="section" id="works">
-        <div class="container">
-          <div class="section-header-row">
-            <div class="section-header" style="margin-bottom: 0;">
-              <span class="mono-tag">Selected Portfolio</span>
-              <h2 class="heading-h2">Bespoke Commissions</h2>
-            </div>
-
-            <!-- Filters -->
-            <div class="portfolio-filter-bar" role="tablist">
-              <button class="filter-btn active" data-filter="all" type="button">All Works</button>
-              <button class="filter-btn" data-filter="residence" type="button">Residences</button>
-              <button class="filter-btn" data-filter="courtyard" type="button">Courtyards</button>
-              <button class="filter-btn" data-filter="sanctuary" type="button">Sanctuaries</button>
-            </div>
-          </div>
-
-          <div class="hairline"></div>
-
-          <!-- Editorial Portfolio Grid -->
-          <div class="portfolio-grid">
-
-            <!-- Project: Villa Solis (Span 7) -->
-            <article class="project-card span-7" data-category="residence" data-project-id="prj-solis">
-              <div class="project-media-wrapper">
-                <img src="assets/images/hero_villa.jpg" alt="Villa Solis & Colonnade" class="project-img" loading="lazy">
-                <div class="project-view-indicator">View</div>
-              </div>
-              <div class="project-meta-row">
-                <h3 class="project-title">Villa Solis & Colonnade</h3>
-                <span class="mono-tag">2025</span>
-              </div>
-              <div class="project-specs">
-                <span>Kerala Coastal Cliff</span>
-                <span>·</span>
-                <span>Cantilevered Glass Pool & Arched Colonnade</span>
-              </div>
-            </article>
-
-            <!-- Project: Zen Courtyard House (Span 5) -->
-            <article class="project-card span-5" data-category="courtyard" data-project-id="prj-courtyard">
-              <div class="project-media-wrapper">
-                <img src="assets/images/courtyard_aerial.jpg" alt="The Zen Courtyard House" class="project-img" loading="lazy">
-                <div class="project-view-indicator">View</div>
-              </div>
-              <div class="project-meta-row">
-                <h3 class="project-title">The Zen Courtyard House</h3>
-                <span class="mono-tag">2024</span>
-              </div>
-              <div class="project-specs">
-                <span>Calicut Outskirts</span>
-                <span>·</span>
-                <span>Lap Pool & Waterway Courtyard</span>
-              </div>
-            </article>
-
-            <!-- Project: Monolith at Twilight (Span 12) -->
-            <article class="project-card span-12" data-category="sanctuary" data-project-id="prj-twilight">
-              <div class="project-media-wrapper">
-                <img src="assets/images/exterior_twilight.jpg" alt="Monolith at Twilight" class="project-img" loading="lazy">
-                <div class="project-view-indicator">View</div>
-              </div>
-              <div class="project-meta-row">
-                <h3 class="project-title">Monolith at Twilight</h3>
-                <span class="mono-tag">2026</span>
-              </div>
-              <div class="project-specs">
-                <span>Highland Foothills, Kerala</span>
-                <span>·</span>
-                <span>Board-Formed Concrete Linear Pavilion & Basalt Hearth</span>
-              </div>
-            </article>
-
-            <!-- Project: Pavilion of Shadows (Span 6) -->
-            <article class="project-card span-6" data-category="sanctuary" data-project-id="prj-shadows">
-              <div class="project-media-wrapper">
-                <img src="assets/images/interior_shadows.jpg" alt="Pavilion of Shadows & Oak" class="project-img" loading="lazy">
-                <div class="project-view-indicator">View</div>
-              </div>
-              <div class="project-meta-row">
-                <h3 class="project-title">Pavilion of Shadows & Oak</h3>
-                <span class="mono-tag">2025</span>
-              </div>
-              <div class="project-specs">
-                <span>Wayanad Forest Edge</span>
-                <span>·</span>
-                <span>White Oak Louvers & Hand-Troweled Lime Plaster</span>
-              </div>
-            </article>
-
-            <!-- Project: Tectonic Materiality (Span 6) -->
-            <article class="project-card span-6" data-category="residence" data-project-id="prj-tectonics">
-              <div class="project-media-wrapper">
-                <img src="assets/images/material_detail.jpg" alt="Tectonic Materiality Study" class="project-img" loading="lazy">
-                <div class="project-view-indicator">View</div>
-              </div>
-              <div class="project-meta-row">
-                <h3 class="project-title">Tectonic Materiality Study</h3>
-                <span class="mono-tag">2024</span>
-              </div>
-              <div class="project-specs">
-                <span>Chevarambalam Atelier</span>
-                <span>·</span>
-                <span>Unfilled Roman Travertine & Blackened Steel</span>
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           DISCIPLINES & SERVICES
-           ==================================================================== -->
-      <section class="section" id="disciplines">
-        <div class="container">
-          <div class="section-header">
-            <span class="mono-tag">Capabilities</span>
-            <h2 class="heading-h2">Core Disciplines</h2>
-            <p class="text-subtle" style="max-width: 600px;">
-              We execute holistic architecture where structure, interiors, landscape, and bespoke objects converge into a unified poetic entity.
-            </p>
-          </div>
-
-          <div class="disciplines-list">
-            <div class="discipline-item">
-              <h3 class="discipline-name">Architecture & Masterplanning</h3>
-              <p class="discipline-desc">
-                Rigorous topographical analysis, solar path orchestration, and structural engineering. We shape low-profile silhouettes that integrate seamlessly into pristine natural landscapes.
-              </p>
-            </div>
-
-            <div class="discipline-item">
-              <h3 class="discipline-name">Interior Architecture & Light</h3>
-              <p class="discipline-desc">
-                Crafting tactile interior sanctuaries. Seamless floor recesses, concealed atmospheric lighting, and hand-troweled lime-wash surfaces that celebrate the slow passage of shadow.
-              </p>
-            </div>
-
-            <div class="discipline-item">
-              <h3 class="discipline-name">Courtyards & Tropical Symbiosis</h3>
-              <p class="discipline-desc">
-                Blurring the line between the built habitat and the lush Kerala landscape. Reflecting pools, natural breeze corridors, and indigenous flora framed by monumental arched colonnades.
-              </p>
-            </div>
-
-            <div class="discipline-item">
-              <h3 class="discipline-name">Bespoke Living Objects & Stonework</h3>
-              <p class="discipline-desc">
-                Commissioned monolithic stone hearths, custom architectural brass hardware, and bespoke oak joinery designed exclusively for each residence.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           TACTILE MATERIALITY ARCHIVE
-           ==================================================================== -->
-      <section class="section materiality-section" id="materials">
-        <div class="container">
-          <div class="section-header">
-            <span class="mono-tag">Material Integrity</span>
-            <h2 class="heading-h2">Down to the Final Stone</h2>
-            <p class="text-subtle" style="max-width: 640px;">
-              We reject artificial veneers. Our architecture is composed of authentic geologic materials that weather with dignity and age into timeless beauty.
-            </p>
-          </div>
-
-          <div class="materials-layout">
-            <!-- Swatches List -->
-            <div class="material-swatches">
-              <div class="swatch-card active" data-material="travertine">
-                <div>
-                  <h4 class="swatch-name">Unfilled Roman Travertine</h4>
-                  <p class="swatch-provenance">Porous Geologic Vein</p>
-                </div>
-              </div>
-
-              <div class="swatch-card" data-material="concrete">
-                <div>
-                  <h4 class="swatch-name">Board-Formed Concrete</h4>
-                  <p class="swatch-provenance">Artisanal Cedar Grain Formwork</p>
-                </div>
-              </div>
-
-              <div class="swatch-card" data-material="oak">
-                <div>
-                  <h4 class="swatch-name">White Oak Louvers</h4>
-                  <p class="swatch-provenance">Precision-Milled Structural Timber</p>
-                </div>
-              </div>
-
-              <div class="swatch-card" data-material="stone">
-                <div>
-                  <h4 class="swatch-name">Dry-Stacked Basalt Rock</h4>
-                  <p class="swatch-provenance">Regional Bedrock Masonry</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Material Detail Preview Frame -->
-            <div class="material-preview-frame">
-              <img id="materialPreviewImg" src="assets/images/material_detail.jpg" alt="Material Detail">
-              <div class="material-caption-box">
-                <h4 id="materialPreviewName" style="font-size: 1.15rem; margin-bottom: 4px;">Unfilled Roman Travertine</h4>
-                <p id="materialPreviewProv" class="mono-tag" style="color: var(--accent-gold); margin-bottom: 8px;">Tivoli Quarries / Architectural Masonry</p>
-                <p id="materialPreviewDesc" style="font-size: 0.88rem; line-height: 1.6; opacity: 0.9;">
-                  Warm, porous limestone cut along the vein. Its tactile micro-cavities celebrate organic geologic time while providing cool thermal mass.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           COMMISSION INQUIRY & CONTACT
-           ==================================================================== -->
-      <section class="section" id="inquiry">
-        <div class="container">
-          <div class="section-header">
-            <span class="mono-tag">Engage The Studio</span>
-            <h2 class="heading-h2">Commission an Architectural Vision</h2>
-            <p class="text-subtle" style="max-width: 600px;">
-              Headquartered in Calicut, we undertake commissions across all districts of Kerala. We limit our active projects to ensure uncompromising dedication down to the final stone.
-            </p>
-          </div>
-
-          <div class="inquiry-grid">
-            <!-- Direct Contacts & Studio Info -->
-            <div class="inquiry-contacts">
-              <div class="inquiry-contact-item">
-                <h4>Main Office / Atelier</h4>
-                <p>CWRDM Road, Chevarambalam,<br>Calicut (Kozhikode), Kerala, India</p>
-              </div>
-
-              <div class="inquiry-contact-item">
-                <h4>Regional Studios</h4>
-                <p>Kattappana · Thiruvananthapuram</p>
-                <p class="mono-tag" style="color: var(--accent-gold); margin-top: 4px;">Works Undertaken Across All Kerala</p>
-              </div>
-
-              <div class="inquiry-contact-item">
-                <h4>Direct Phone & WhatsApp</h4>
-                <p><a href="tel:+919113947440" style="font-weight: 500;">+91 91139 47440</a></p>
-                <div style="margin-top: 12px;">
-                  <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20would%20like%20to%20inquire%20about%20an%20architectural%20commission%20with%20shu.ha.ri." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal desktop-header-cta">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.06c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.23-4.29c0-4.48 3.64-8.12 8.12-8.12 2.17 0 4.21.85 5.75 2.38a8.07 8.07 0 0 1 2.37 5.74c0 4.48-3.65 8.13-8.12 8.13zm4.45-6.09c-.24-.12-1.45-.72-1.67-.8-.23-.09-.39-.12-.56.12-.17.24-.65.8-.8 0.97-.15.17-.3.2-.54.08-.24-.12-1.03-.38-1.96-1.21-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.3-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.66-1.16.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.46-.29z"/>
-                    </svg>
-                    <span>Message on WhatsApp</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="inquiry-contact-item">
-                <h4>Instagram Official</h4>
-                <p>
-                  <a href="https://www.instagram.com/shu.ha.ri__designstudio?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">
-                    @shu.ha.ri__designstudio
-                  </a>
-                </p>
-              </div>
-            </div>
-
-            <!-- Commission Brief Form -->
-            <div>
-              <form id="commissionForm">
-                <div class="form-group">
-                  <label class="form-label">Typology</label>
-                  <div class="typology-pills">
-                    <button type="button" class="typology-pill-btn selected">Private Residence</button>
-                    <button type="button" class="typology-pill-btn">Courtyard Villa</button>
-                    <button type="button" class="typology-pill-btn">Retreat & Sanctuary</button>
-                    <button type="button" class="typology-pill-btn">Bespoke Living Space</button>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="clientName">Your Name / Principal</label>
-                  <input type="text" id="clientName" class="form-input" placeholder="e.g. Rahul Menon" required>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="clientEmail">Email or Contact Number</label>
-                  <input type="text" id="clientEmail" class="form-input" placeholder="e.g. name@domain.com or +91..." required>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="siteLocation">Site Location (District / Town in Kerala)</label>
-                  <input type="text" id="siteLocation" class="form-input" placeholder="e.g. Calicut / Wayanad / Kochi / Trivandrum" required>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="projectNotes">Brief & Site Aspirations</label>
-                  <textarea id="projectNotes" class="form-textarea" rows="4" placeholder="Describe the plot terrain, square footage vision, or material preferences..."></textarea>
-                </div>
-
-                <button type="submit" class="btn-submit-commission">Transmit Commission Brief</button>
-              </form>
-
-              <!-- Success Notification Banner -->
-              <div id="formSuccessBanner" class="form-success-banner">
-                <span class="mono-tag" style="color: var(--accent-gold);">Brief Transmitted</span>
-                <h3 style="margin: 12px 0 8px;">SHR-COMMISSION-RECEIVED</h3>
-                <p class="text-subtle">Thank you. Abin Thomas and the studio team will review your site aspirations and initiate direct contact within 24 hours.</p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
     </main>
-
-    <!-- ====================================================================
-         PROJECT DOSSIER MODAL / LIGHTBOX (Mobile & Desktop Responsive)
-         ==================================================================== -->
-    <div id="projectModalBackdrop" class="modal-backdrop" aria-hidden="true">
-      <div class="modal-panel" role="dialog" aria-modal="true">
-        <button id="projectModalClose" class="modal-close-btn" aria-label="Close dossier">&times;</button>
-
-        <span id="modalProjectTag" class="mono-tag" style="color: var(--accent-gold);">Private Residence</span>
-        <h2 id="modalProjectTitle" class="heading-h2" style="margin-top: 8px;">Villa Solis & Colonnade</h2>
-        
-        <img id="modalProjectImg" src="assets/images/hero_villa.jpg" alt="" class="modal-hero-img">
-
-        <div class="modal-specs-grid">
-          <div>
-            <div class="spec-cell-label">Location</div>
-            <div id="modalProjectLocation" class="spec-cell-val">Kerala Coastal Cliff</div>
-          </div>
-          <div>
-            <div class="spec-cell-label">Year Completed</div>
-            <div id="modalProjectYear" class="spec-cell-val">2025</div>
-          </div>
-          <div>
-            <div class="spec-cell-label">Enclosed Area</div>
-            <div id="modalProjectArea" class="spec-cell-val">920 m²</div>
-          </div>
-        </div>
-
-        <div style="margin-bottom: 24px;">
-          <div class="spec-cell-label">Material Palette</div>
-          <p id="modalProjectMaterials" style="font-size: 0.95rem; color: var(--text-secondary);">Roman Travertine, Fair-Faced Concrete, Low-Iron Glass</p>
-        </div>
-
-        <p id="modalProjectDesc" class="text-subtle" style="margin-bottom: 24px; font-size: 1rem;">
-          A monolithic private residence sculpted into the natural landscape. Villa Solis juxtaposes classical arched colonnade architecture with daring cantilevered structural engineering.
-        </p>
-
-        <blockquote id="modalProjectQuote" class="serif-italic" style="border-left: 2px solid var(--accent-gold); padding-left: 20px; font-size: 1.15rem; color: var(--text-primary); margin: 26px 0;">
-          "Architecture at the precipice of earth and sky—mastering the weight of stone to frame weightlessness."
-        </blockquote>
-
-        <div style="margin-top: 36px; display: flex; justify-content: flex-end; gap: 14px; flex-wrap: wrap;">
-          <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20am%20interested%20in%20a%20project%20similar%20to%20the%20one%20shown%20in%20the%20dossier." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal">
-            <svg viewBox="0 0 24 24">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.06c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.23-4.29c0-4.48 3.64-8.12 8.12-8.12 2.17 0 4.21.85 5.75 2.38a8.07 8.07 0 0 1 2.37 5.74c0 4.48-3.65 8.13-8.12 8.13zm4.45-6.09c-.24-.12-1.45-.72-1.67-.8-.23-.09-.39-.12-.56.12-.17.24-.65.8-.8 0.97-.15.17-.3.2-.54.08-.24-.12-1.03-.38-1.96-1.21-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.3-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.66-1.16.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.46-.29z"/>
-            </svg>
-            <span>WhatsApp About This Project</span>
-          </a>
-
-          <a href="#inquiry" class="btn-inquire-cta" onclick="document.getElementById('projectModalBackdrop').classList.remove('open'); document.body.classList.remove('modal-open');">
-            Inquire Commission
-          </a>
-        </div>
-      </div>
-    </div>
 
     <!-- ====================================================================
          SITE FOOTER
@@ -768,12 +226,10 @@
           </div>
 
           <ul class="footer-links-row">
-            <li><a href="#works" class="nav-link">Works</a></li>
-            <li><a href="#philosophy" class="nav-link">Philosophy</a></li>
-            <li><a href="#ethos" class="nav-link">Ethos</a></li>
-            <li><a href="#founder" class="nav-link">Founder</a></li>
-            <li><a href="#disciplines" class="nav-link">Disciplines</a></li>
-            <li><a href="#inquiry" class="nav-link">Contact</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="work.html" class="nav-link">Work</a></li>
+            <li><a href="founder.html" class="nav-link">Founder</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
           </ul>
 
           <div>
@@ -788,7 +244,7 @@
 
         <div class="footer-bottom">
           <div>&copy; 2026 shu.ha.ri architecture studio. Led by Abin Thomas.</div>
-          <div class="mono-tag">MAIN: CALICUT · STUDIOS: KATTAPPANA & THIRUVANANTHAPURAM · ALL KERALA</div>
+          <div class="mono-tag">OFFICE: CALICUT</div>
           <div><a href="#" class="mono-tag">Back to Top &uarr;</a></div>
         </div>
       </div>
@@ -797,6 +253,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/app.js?v=2.2.0"></script>
+  <script src="js/app.js?v=2.3.0"></script>
 </body>
 </html>

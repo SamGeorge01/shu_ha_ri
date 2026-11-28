@@ -122,29 +122,53 @@ function initDeviceIntelligence() {
 }
 
 /* --------------------------------------------------------------------------
-   2. THEME SWITCHER (Linen vs Nocturne)
+   2. THEME SWITCHER (Auto Day/Night by User Local Time + Manual Toggle)
    -------------------------------------------------------------------------- */
 function initThemeToggle() {
   const toggleBtns = document.querySelectorAll('.theme-toggle-btn');
-  if (!toggleBtns.length) return;
+  const themeApi = window.shuhariTheme;
 
-  let savedTheme = 'light';
-  try {
-    savedTheme = localStorage.getItem('shuhari-theme') || 'light';
-  } catch (e) {}
+  function syncButtonLabels(theme) {
+    const label = theme === 'dark'
+      ? 'Switch to Day (Linen) theme'
+      : 'Switch to Night (Nocturne) theme';
+    toggleBtns.forEach((btn) => {
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
 
-  document.documentElement.setAttribute('data-theme', savedTheme);
+  function applyCurrentTheme() {
+    const theme = themeApi
+      ? themeApi.applyTheme()
+      : ((new Date().getHours() >= 6 && new Date().getHours() < 18) ? 'light' : 'dark');
+    if (!themeApi) {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+    syncButtonLabels(theme);
+  }
+
+  applyCurrentTheme();
 
   toggleBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('shuhari-theme', next);
-      } catch (e) {}
+      const next = themeApi
+        ? themeApi.toggleTheme()
+        : ((document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark');
+      if (!themeApi) {
+        document.documentElement.setAttribute('data-theme', next);
+      }
+      syncButtonLabels(next);
     });
+  });
+
+  // Automatically transition when local day turns to night or vice versa
+  setInterval(applyCurrentTheme, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      applyCurrentTheme();
+    }
   });
 }
 
@@ -168,7 +192,7 @@ function initHeaderScroll() {
 }
 
 /* --------------------------------------------------------------------------
-   4. PHILOSOPHY INTERACTIVE SWITCHER (守・破・離)
+   4. PHILOSOPHY INTERACTIVE SWITCHER (SHU-HA-RI)
    -------------------------------------------------------------------------- */
 function initPhilosophySwitcher() {
   const pills = document.querySelectorAll('.stage-pill');
@@ -232,7 +256,7 @@ const PROJECT_DATABASE = {
   'prj-solis': {
     title: 'Villa Solis & Colonnade',
     tag: 'Private Residence & Colonnade',
-    location: 'Kerala Coastal Cliffside',
+    location: 'Coastal Cliffside',
     year: '2025',
     area: '920 m²',
     materials: 'Unfilled Roman Travertine, Fair-Faced Concrete, Low-Iron Glass',
@@ -244,31 +268,31 @@ const PROJECT_DATABASE = {
   'prj-courtyard': {
     title: 'The Zen Courtyard House',
     tag: 'Courtyard Villa & Waterway',
-    location: 'Calicut Outskirts / Serene Sanctuary',
+    location: 'Calicut',
     year: '2024',
     area: '780 m²',
     materials: 'Unfilled Travertine, Hand-Chiseled Stone, Indigenous Flora',
     leadArchitect: 'Abin Thomas / shu.ha.ri',
     image: 'assets/images/courtyard_aerial.jpg',
-    description: 'Designed around an austere central quadrangle, this residence blends tropical courtyard ventilation with traditional minimalist pavilions. An illuminated arched arcade shields the private quarters while a 25-meter azure lap pool reflects the shifting Kerala monsoon sky throughout the solar cycle.',
+    description: 'Designed around an austere central quadrangle, this residence blends tropical courtyard ventilation with traditional minimalist pavilions. An illuminated arched arcade shields the private quarters while a 25-meter azure lap pool reflects the shifting monsoon sky throughout the solar cycle.',
     quote: 'A sanctuary turned inward, orchestrating shadow, stone, and the tranquil sound of water.'
   },
   'prj-twilight': {
     title: 'Monolith at Twilight',
     tag: 'Linear Pavilion & Open Fields',
-    location: 'Highland Foothills, Kerala',
+    location: 'Highland Foothills',
     year: '2026',
     area: '640 m²',
     materials: 'Board-Formed Concrete, Smoked Dark Oak, Basalt Hearth',
     leadArchitect: 'Abin Thomas / shu.ha.ri',
     image: 'assets/images/exterior_twilight.jpg',
-    description: 'An elongated, low-profile horizontal monolith that defers completely to the vast open green landscape. Floor-to-ceiling glass pavilions emit warm amber illumination against the dark silhouette of the tropical hills. Featuring a sunken outdoor basalt stone fire lounge and silent black mirror pool.',
+    description: 'An elongated, low-profile horizontal monolith that defers completely to the vast open green landscape. Floor-to-ceiling glass pavilions emit warm amber illumination against the dark silhouette of the surrounding hills. Featuring a sunken outdoor basalt stone fire lounge and silent black mirror pool.',
     quote: 'Pure horizontality that quietly anchors itself within the topography.'
   },
   'prj-shadows': {
     title: 'Pavilion of Shadows & Oak',
     tag: 'Interior Architecture & Louvers',
-    location: 'Wayanad Forest Edge',
+    location: 'Forest Edge Sanctuary',
     year: '2025',
     area: '510 m²',
     materials: 'White Oak Slats, Natural Lime-Wash Plaster, Cast Concrete',
@@ -286,7 +310,7 @@ const PROJECT_DATABASE = {
     materials: 'Unfilled Roman Travertine, Board-Formed Concrete, Blackened Steel',
     leadArchitect: 'Abin Thomas / shu.ha.ri',
     image: 'assets/images/material_detail.jpg',
-    description: 'The essence of Shu (守): returning to material truth. Here, board-formed concrete retaining its natural wood grain meets porous Roman travertine through an unadorned blackened steel reveal. No decorative trims or disguises—only precision tolerances down to the millimeter.',
+    description: 'The essence of Shu: returning to material truth. Here, board-formed concrete retaining its natural wood grain meets porous Roman travertine through an unadorned blackened steel reveal. No decorative trims or disguises—only precision tolerances down to the millimeter.',
     quote: 'Down to the final stone—every joint reflects intentionality and mastery.'
   }
 };

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Founder — shu . ha . ri architecture studio</title>
+  <meta name="description" content="Abin Thomas, Founder of shu.ha.ri architecture studio in Calicut.">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+
+  <!-- Cross-device Web App Meta -->
+  <meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Automatic Local Day/Night Theme Initialization (Timezone-aware, zero FOUC) -->
+  <script src="js/theme.js?v=1.0.0"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=2.3.0">
+  <link rel="stylesheet" href="css/components.css?v=2.2.0">
+  <!-- Critical Mobile-First Layout Guard (Protects against any cache or timing delays) -->
+  <style>
+    .desktop-header-cta,
+    .btn-whatsapp-minimal.desktop-header-cta,
+    .btn-inquire-cta.desktop-header-cta {
+      display: none !important;
+    }
+    @media (min-width: 993px) {
+      .desktop-header-cta,
+      .btn-whatsapp-minimal.desktop-header-cta,
+      .btn-inquire-cta.desktop-header-cta {
+        display: inline-flex !important;
+      }
+    }
+    @media (max-width: 992px) {
+      .site-header {
+        height: calc(68px + env(safe-area-inset-top, 0px)) !important;
+      }
+      .header-container {
+        padding: 0 16px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+      }
+      .brand-logo-img {
+        height: 44px !important;
+        width: auto !important;
+        max-width: 170px !important;
+      }
+      .mobile-nav-toggle {
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Handmade Paper & Light Shadow Texture -->
+  <div class="bg-ambient-texture" aria-hidden="true"></div>
+
+  <!-- Architectural Millimeter Grid Markers -->
+  <div class="architectural-grid" aria-hidden="true">
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+  </div>
+
+  <div class="site-wrap">
+
+    <!-- ====================================================================
+         SITE NAVIGATION HEADER
+         ==================================================================== -->
+    <header class="site-header">
+      <div class="header-container">
+        <a href="index.html" class="brand-link" aria-label="shu.ha.ri architecture studio">
+          <img src="assets/brand/logo-dark.png" alt="shu.ha.ri architecture studio" class="brand-logo-img dark-logo">
+          <img src="assets/brand/logo-light.png" alt="shu.ha.ri architecture studio" class="brand-logo-img light-logo">
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="work.html" class="nav-link">Work</a></li>
+          <li><a href="founder.html" class="nav-link active">Founder</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+
+          <li class="mobile-drawer-footer">
+            <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20would%20like%20to%20inquire%20about%20an%20architectural%20commission%20with%20shu.ha.ri." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal mobile-drawer-cta">
+              <svg viewBox="0 0 24 24">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.06c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.23-4.29c0-4.48 3.64-8.12 8.12-8.12 2.17 0 4.21.85 5.75 2.38a8.07 8.07 0 0 1 2.37 5.74c0 4.48-3.65 8.13-8.12 8.13zm4.45-6.09c-.24-.12-1.45-.72-1.67-.8-.23-.09-.39-.12-.56.12-.17.24-.65.8-.8 0.97-.15.17-.3.2-.54.08-.24-.12-1.03-.38-1.96-1.21-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.3-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.66-1.16.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.46-.29z"/>
+              </svg>
+              <span>WhatsApp (+91 9113947440)</span>
+            </a>
+            <a href="contact.html" class="btn-inquire-cta mobile-drawer-cta">Commission Studio</a>
+            <div class="mono-tag" style="text-align: center; margin-top: 6px; font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.12em;">
+              CALICUT
+            </div>
+          </li>
+        </ul>
+
+        <div class="header-actions">
+          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme" title="Toggle Linen / Nocturne theme">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2"/>
+              <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2"/>
+              <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2"/>
+              <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+
+          <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20would%20like%20to%20inquire%20about%20an%20architectural%20commission%20with%20shu.ha.ri." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal desktop-header-cta" title="Chat on WhatsApp (+91 9113947440)">
+            <svg viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.06c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.23-4.29c0-4.48 3.64-8.12 8.12-8.12 2.17 0 4.21.85 5.75 2.38a8.07 8.07 0 0 1 2.37 5.74c0 4.48-3.65 8.13-8.12 8.13zm4.45-6.09c-.24-.12-1.45-.72-1.67-.8-.23-.09-.39-.12-.56.12-.17.24-.65.8-.8 0.97-.15.17-.3.2-.54.08-.24-.12-1.03-.38-1.96-1.21-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.3-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.66-1.16.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.46-.29z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <a href="contact.html" class="btn-inquire-cta desktop-header-cta">Inquire</a>
+
+          <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobileNavBackdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
+
+    <main>
+      <!-- ====================================================================
+           FOUNDER PROFILE (Abin Thomas)
+           ==================================================================== -->
+      <section class="section founder-section page-top-section" id="founder">
+        <div class="container">
+          <div class="section-header">
+            <span class="mono-tag">Studio Leadership</span>
+            <h1 class="heading-h2">The Mind Behind The Studio</h1>
+          </div>
+
+          <div class="founder-grid">
+            <div class="founder-photo-wrap">
+              <img src="assets/images/abin_thomas.jpg" alt="Abin Thomas — Founder" class="founder-photo-img">
+              <div class="founder-caption-tag">
+                <div>
+                  <div style="font-weight: 500; font-size: 0.95rem;">Abin Thomas</div>
+                  <div class="mono-tag" style="color: var(--accent-gold); font-size: 0.7rem;">Founder</div>
+                </div>
+                <div class="mono-tag" style="font-size: 0.7rem;">Calicut, India</div>
+              </div>
+            </div>
+
+            <div class="founder-bio-col">
+              <div class="founder-title-badge">
+                <span>Founder</span>
+                <span>·</span>
+                <span>shu.ha.ri design studio</span>
+              </div>
+
+              <h2 class="founder-name">Abin Thomas</h2>
+
+              <blockquote class="founder-quote">
+                "We don't impose buildings upon the earth. We study the soil, understand the climate, and craft honest architecture where form meets function, and vision becomes reality."
+              </blockquote>
+
+              <p class="text-subtle">
+                Leading the practice from Calicut, Abin Thomas approaches each commission with rigorous devotion to the philosophy of <em>Shu-Ha-Ri</em>. Under his direction, the studio undertakes bespoke residences and experimental pavilions, focusing on spatial purity, natural ventilation, and tactile stone masonry.
+              </p>
+
+              <p class="text-subtle">
+                From cliffside infinity residences to introverted courtyard sanctuaries, every project is treated as an individual piece of architectural art—crafted down to the final stone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         SITE FOOTER
+         ==================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-brandmark-hero">shu . ha . ri</div>
+
+        <div class="footer-top">
+          <div>
+            <img src="assets/brand/logo-dark.png" alt="shu.ha.ri architecture studio" class="brand-logo-img dark-logo" style="margin-bottom: 16px;">
+            <img src="assets/brand/logo-light.png" alt="shu.ha.ri architecture studio" class="brand-logo-img light-logo" style="margin-bottom: 16px;">
+            <p class="text-subtle" style="max-width: 380px; font-size: 0.9rem;">
+              An architectural design studio led by Abin Thomas. Exploring the transition from foundation mastery to spatial transcendence.
+            </p>
+          </div>
+
+          <ul class="footer-links-row">
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="work.html" class="nav-link">Work</a></li>
+            <li><a href="founder.html" class="nav-link">Founder</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+
+          <div>
+            <span class="mono-tag">Connect</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+              <a href="https://www.instagram.com/shu.ha.ri__designstudio?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="mono-tag" style="color: var(--text-primary); text-transform: none;">Instagram: @shu.ha.ri__designstudio</a>
+              <a href="https://wa.me/919113947440" target="_blank" rel="noopener noreferrer" class="mono-tag" style="color: var(--text-primary); text-transform: none;">WhatsApp: +91 91139 47440</a>
+              <a href="tel:+919113947440" class="mono-tag" style="color: var(--text-primary); text-transform: none;">Phone: +91 91139 47440</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>&copy; 2026 shu.ha.ri architecture studio. Led by Abin Thomas.</div>
+          <div class="mono-tag">OFFICE: CALICUT</div>
+          <div><a href="#" class="mono-tag">Back to Top &uarr;</a></div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/app.js?v=2.3.0"></script>
+</body>
+</html>
