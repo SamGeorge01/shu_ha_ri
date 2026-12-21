@@ -15,7 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initMaterialityArchive,
     initCommissionForm,
     initMobileNav,
-    initSmoothScroll
+    initSmoothScroll,
+    initContractJourney
   ];
   inits.forEach(fn => {
     try {
@@ -548,4 +549,127 @@ function initSmoothScroll() {
       }
     });
   });
+}
+
+/* --------------------------------------------------------------------------
+   11. CONTRACT WORKFLOW & DREAM HOUSE SCROLL ANIMATION
+   -------------------------------------------------------------------------- */
+function initContractJourney() {
+  const scrolly = document.querySelector('.journey-scrolly');
+  const steps = Array.from(document.querySelectorAll('.journey-step'));
+  const layers = Array.from(document.querySelectorAll('.bp-layer'));
+  const dots = Array.from(document.querySelectorAll('.journey-dot-btn'));
+  const counterEl = document.getElementById('journeyStageCounter');
+  const milestoneEl = document.getElementById('journeyMilestonePill');
+  const captionEl = document.getElementById('journeyBlueprintLabel');
+  const progressFillEl = document.getElementById('journeyProgressFill');
+  const termCards = Array.from(document.querySelectorAll('.term-card'));
+
+  if (!scrolly || !steps.length) return;
+
+  const STAGE_META = [
+    { counter: 'Stage 01 / 05', milestone: 'Advance · Brief Start', label: '01 · Site Contours & Design Brief' },
+    { counter: 'Stage 02 / 05', milestone: '20% · Initial Draft', label: '02 · Zoning, 2D Plan & Submissions' },
+    { counter: 'Stage 03 / 05', milestone: '50% · Design Finalized', label: '03 · 3D Massing & Interior Mood' },
+    { counter: 'Stage 04 / 05', milestone: '20% · Structural Start', label: '04 · Structural, Working & MEP Details' },
+    { counter: 'Stage 05 / 05', milestone: '10% · Completion', label: '05 · Site Visits & Handover' }
+  ];
+
+  let activeIndex = -1;
+
+  function setStage(index) {
+    const clamped = Math.max(0, Math.min(steps.length - 1, index));
+    if (clamped === activeIndex) return;
+    activeIndex = clamped;
+
+    steps.forEach((step, i) => {
+      step.classList.toggle('is-active', i === clamped);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === clamped);
+      dot.setAttribute('aria-current', i === clamped ? 'step' : 'false');
+    });
+
+    layers.forEach((layer) => {
+      const layerStage = parseInt(layer.getAttribute('data-bp-stage') || '1', 10) - 1;
+      layer.classList.toggle('is-visible', layerStage <= clamped);
+      layer.classList.toggle('is-current', layerStage === clamped);
+    });
+
+    const meta = STAGE_META[clamped];
+    if (meta) {
+      if (counterEl) counterEl.textContent = meta.counter;
+      if (milestoneEl) milestoneEl.textContent = meta.milestone;
+      if (captionEl) captionEl.textContent = meta.label;
+    }
+  }
+
+  function updateOnScroll() {
+    const viewportH = window.innerHeight || 800;
+    const focalY = window.innerWidth <= 992 ? viewportH * 0.56 : viewportH * 0.42;
+
+    let bestIdx = 0;
+    let bestDist = Infinity;
+
+    steps.forEach((step, i) => {
+      const rect = step.getBoundingClientRect();
+      const center = rect.top + rect.height * 0.35;
+      const dist = Math.abs(center - focalY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    });
+
+    setStage(bestIdx);
+
+    if (progressFillEl) {
+      const scrollyRect = scrolly.getBoundingClientRect();
+      const totalScrollable = Math.max(1, scrollyRect.height - viewportH * 0.55);
+      const passed = Math.max(0, Math.min(totalScrollable, viewportH * 0.45 - scrollyRect.top));
+      const pct = Math.max(18, Math.min(100, Math.round((passed / totalScrollable) * 100)));
+      progressFillEl.style.width = `${pct}%`;
+    }
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateOnScroll();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateOnScroll, { passive: true });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      const target = steps[i];
+      if (!target) return;
+      const offset = window.innerWidth <= 992 ? 320 : 120;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  if ('IntersectionObserver' in window && termCards.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    termCards.forEach((card) => observer.observe(card));
+  } else {
+    termCards.forEach((card) => card.classList.add('in-view'));
+  }
+
+  setStage(0);
+  updateOnScroll();
 }
