@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>shu . ha . ri — architecture studio</title>
-  <meta name="description" content="shu.ha.ri architecture studio. Founded by Abin Thomas. Learn. Experiment. Transcend. Bespoke modern architectural residences from our studio in Calicut.">
+  <meta name="description" content="Explore how Abin Thomas and the shu.ha.ri team in Calicut design buildings, interiors and landscapes, from your first brief to site visits.">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 
   <!-- Cross-device Web App Meta -->
@@ -18,56 +18,12 @@
   <script src="js/theme.js?v=1.0.0"></script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=2.3.0">
-  <link rel="stylesheet" href="css/components.css?v=2.3.0">
-  <!-- Critical Mobile-First Layout Guard (Protects against any cache or timing delays) -->
-  <style>
-    /* Mobile-first: Hide desktop header CTAs by default on mobile/tablet */
-    .desktop-header-cta,
-    .btn-whatsapp-minimal.desktop-header-cta,
-    .btn-inquire-cta.desktop-header-cta {
-      display: none !important;
-    }
-    @media (min-width: 993px) {
-      .desktop-header-cta,
-      .btn-whatsapp-minimal.desktop-header-cta,
-      .btn-inquire-cta.desktop-header-cta {
-        display: inline-flex !important;
-      }
-    }
-    /* Mobile header container spacing */
-    @media (max-width: 992px) {
-      .site-header {
-        height: calc(68px + env(safe-area-inset-top, 0px)) !important;
-      }
-      .header-container {
-        padding: 0 16px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-      }
-      .brand-logo-img {
-        height: 44px !important;
-        width: auto !important;
-        max-width: 170px !important;
-      }
-      .mobile-nav-toggle {
-        display: flex !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=3.0.0">
+  <link rel="stylesheet" href="css/components.css?v=3.0.0">
+  <link rel="stylesheet" href="css/home.css">
+  <script defer src="js/home.js"></script>
 </head>
 <body>
-
-  <!-- Ambient Handmade Paper & Light Shadow Texture -->
-  <div class="bg-ambient-texture" aria-hidden="true"></div>
-
-  <!-- Architectural Millimeter Grid Markers -->
-  <div class="architectural-grid" aria-hidden="true">
-    <div class="grid-line"></div>
-    <div class="grid-line"></div>
-    <div class="grid-line"></div>
-  </div>
 
   <div class="site-wrap">
 
@@ -84,6 +40,7 @@
 
         <!-- Desktop & Mobile Navigation Menu -->
         <ul class="nav-menu" id="navMenu">
+          <li><a href="#contract-journey" class="nav-link">Process</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
           <li><a href="work.html" class="nav-link">Work</a></li>
           <li><a href="founder.html" class="nav-link">Founder</a></li>
@@ -97,7 +54,7 @@
               </svg>
               <span>WhatsApp (+91 9113947440)</span>
             </a>
-            <a href="contact.html" class="btn-inquire-cta mobile-drawer-cta">Commission Studio</a>
+            <a href="contact.html" class="btn-inquire-cta mobile-drawer-cta">Start a project</a>
             <div class="mono-tag" style="text-align: center; margin-top: 6px; font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.12em;">
               CALICUT
             </div>
@@ -125,17 +82,16 @@
           </button>
 
           <!-- WhatsApp Connect (Desktop) -->
-          <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20would%20like%20to%20inquire%20about%20an%20architectural%20commission%20with%20shu.ha.ri." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal desktop-header-cta" title="Chat on WhatsApp (+91 9113947440)">
+          <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20would%20like%20to%20inquire%20about%20an%20architectural%20commission%20with%20shu.ha.ri." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal desktop-header-cta" aria-label="Chat on WhatsApp" title="Chat on WhatsApp (+91 9113947440)">
             <svg viewBox="0 0 24 24">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.06c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.23-4.29c0-4.48 3.64-8.12 8.12-8.12 2.17 0 4.21.85 5.75 2.38a8.07 8.07 0 0 1 2.37 5.74c0 4.48-3.65 8.13-8.12 8.13zm4.45-6.09c-.24-.12-1.45-.72-1.67-.8-.23-.09-.39-.12-.56.12-.17.24-.65.8-.8 0.97-.15.17-.3.2-.54.08-.24-.12-1.03-.38-1.96-1.21-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.3-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.66-1.16.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.46-.29z"/>
             </svg>
-            <span>WhatsApp</span>
           </a>
 
-          <a href="contact.html" class="btn-inquire-cta desktop-header-cta">Inquire</a>
+          <a href="contact.html" class="btn-inquire-cta desktop-header-cta">Start a project ↗</a>
 
           <!-- Mobile Nav Hamburger Toggle -->
-          <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          <button class="mobile-nav-toggle" id="mobileNavToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle Navigation">
             <span></span>
             <span></span>
           </button>
@@ -147,363 +103,327 @@
     <div id="mobileNavBackdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
 
     <main>
-      <!-- ====================================================================
-           HERO SECTION (HOME)
-           ==================================================================== -->
-      <section class="hero-section container" id="hero">
-        <div class="hero-statement-wrap">
-          <div class="hero-motto-badge">
-            <span class="mono-tag">Architecture Studio</span>
-            <span class="hero-motto-dot"></span>
-            <span class="mono-tag">Calicut</span>
+      <section class="showcase" aria-label="Studio and selected work">
+        <img class="showcase-image" src="assets/images/hero_villa.webp" srcset="assets/images/hero_villa-720.webp 720w, assets/images/hero_villa.webp 1376w" sizes="100vw" width="1376" height="768" fetchpriority="high" alt="A cantilevered pool overlooking the coast at sunset">
+        <div class="container cover">
+          <div class="cover-copy">
+            <p class="eyebrow">Architecture studio <span></span> Calicut, India</p>
+            <h1>Learn.<br>Experiment.<br><em>Transcend.</em></h1>
+            <p class="intro">Led by Abin Thomas, we design buildings, interiors and landscapes around the way you live.</p>
           </div>
-
-          <h1 class="hero-headline">
-            Learn. Experiment. <br>
-            <span class="emphasis">Transcend.</span>
-          </h1>
-
-          <div class="hero-sub-row">
-            <p class="text-subtle">
-              An architectural design practice led by <strong>Abin Thomas</strong>. We craft bespoke living monuments that dialogue with the land, sculpted from pure light, tectonic stone, and fearless imagination.
-            </p>
-            <p class="mono-tag" style="line-height: 1.9;">
-              OFFICE: CALICUT, INDIA<br>
-              CWRDM ROAD, CHEVARAMBALAM<br>
-              BESPOKE ARCHITECTURAL COMMISSIONS
-            </p>
-          </div>
-        </div>
-
-        <!-- Hero Architectural Showcase Frame -->
-        <div class="hero-visual-frame">
-          <img src="assets/images/hero_villa.jpg" alt="Villa Solis & Colonnade - Architectural Masterpiece" class="hero-visual-img">
-          <div class="hero-visual-tag">
-            <span class="tag-accent">COMMISSION</span>
-            <span>VILLA SOLIS & COLONNADE</span>
-            <span class="tag-accent">·</span>
-            <span>CANTILEVERED INFINITY RESIDENCE</span>
-          </div>
-        </div>
-
-        <!-- Hero Footer Bar & Explore Link -->
-        <div class="hero-footer-bar">
-          <div class="ruler-ticks" aria-hidden="true">
-            <div class="ruler-tick tall"></div>
-            <div class="ruler-tick"></div>
-            <div class="ruler-tick"></div>
-            <div class="ruler-tick tall"></div>
-            <div class="ruler-tick"></div>
-            <div class="ruler-tick"></div>
-            <div class="ruler-tick tall"></div>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
-            <a href="#contract-journey" class="scroll-indicator">
-              <span>How We Build</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <polyline points="19 12 12 19 5 12"></polyline>
-              </svg>
-            </a>
-
-            <a href="work.html" class="scroll-indicator">
-              <span>Explore Works</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           DREAM HOUSE WORKFLOW & CONTRACT TERMS (SCROLL ANIMATION)
-           ==================================================================== -->
-      <section class="section journey-section" id="contract-journey">
-        <div class="container">
-          <div class="section-header">
-            <span class="mono-tag">The Contract & Architectural Workflow</span>
-            <h2 class="heading-h2">From First Brief to Final Stone</h2>
-            <p class="text-subtle" style="max-width: 660px;">
-              Scroll through how our studio handles your entire dream house contract—from initial discovery and Google Meet stage approvals to structural precision and on-site execution.
-            </p>
-          </div>
-
-          <div class="journey-scrolly">
-            <!-- Sticky Left: Evolving Architectural Blueprint Canvas -->
-            <div class="journey-sticky-col">
-              <div class="journey-sticky-card">
-                <div class="journey-stage-topbar">
-                  <span id="journeyStageCounter" class="journey-stage-counter">Stage 01 / 05</span>
-                  <span id="journeyMilestonePill" class="journey-milestone-pill">Advance · Brief Start</span>
-                </div>
-
-                <div class="journey-blueprint-wrap" aria-hidden="true">
-                  <svg class="journey-blueprint-svg" viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Stage 1: Site Contours, Compass & Boundary Plot -->
-                    <g class="bp-layer is-visible is-current" data-bp-stage="1">
-                      <rect x="44" y="42" width="472" height="276" class="bp-draw bp-stroke-muted" stroke-width="1" stroke-dasharray="6 6"/>
-                      <path d="M56 268 C150 232, 230 288, 330 250 C410 220, 465 256, 504 236" class="bp-draw bp-stroke-muted" stroke-width="1.1"/>
-                      <path d="M56 292 C160 256, 245 304, 345 272 C425 246, 470 278, 504 260" class="bp-draw bp-stroke-muted" stroke-width="1"/>
-                      <path d="M72 96 Q280 34 488 96" class="bp-draw bp-stroke-gold" stroke-width="1.2" stroke-dasharray="4 4"/>
-                      <circle cx="280" cy="56" r="7" class="bp-fill-glow bp-stroke-gold" stroke-width="1.2"/>
-                      <!-- Compass North -->
-                      <circle cx="484" cy="74" r="16" class="bp-draw bp-stroke-muted" stroke-width="1"/>
-                      <path d="M484 62 L488 76 L484 72 L480 76 Z" class="bp-fill-gold"/>
-                      <text x="480" y="102" class="bp-fill-text">N</text>
-                      <text x="64" y="66" class="bp-fill-text">SITE PLOT · SOLAR ARC</text>
-                    </g>
-
-                    <!-- Stage 2: 2D Spatial Zoning & Floor Plan -->
-                    <g class="bp-layer" data-bp-stage="2">
-                      <rect x="108" y="138" width="236" height="122" class="bp-draw bp-stroke-primary" stroke-width="1.6"/>
-                      <rect x="344" y="158" width="108" height="102" class="bp-draw bp-stroke-primary" stroke-width="1.6"/>
-                      <!-- Interior Zoning Partitions -->
-                      <line x1="196" y1="138" x2="196" y2="260" class="bp-draw bp-stroke-muted" stroke-width="1.1"/>
-                      <line x1="108" y1="202" x2="270" y2="202" class="bp-draw bp-stroke-muted" stroke-width="1.1"/>
-                      <line x1="270" y1="138" x2="270" y2="260" class="bp-draw bp-stroke-muted" stroke-width="1.1"/>
-                      <!-- Courtyard Water & Entry -->
-                      <rect x="362" y="178" width="72" height="58" class="bp-fill-glow bp-draw bp-stroke-gold" stroke-width="1.2"/>
-                      <line x1="108" y1="278" x2="452" y2="278" class="bp-draw bp-stroke-gold" stroke-width="0.9"/>
-                      <text x="122" y="172" class="bp-fill-text">LIVING</text>
-                      <text x="208" y="172" class="bp-fill-text">DINING</text>
-                      <text x="368" y="211" class="bp-fill-text">COURTYARD</text>
-                    </g>
-
-                    <!-- Stage 3: 3D Cantilevered Volume & Arched Colonnade -->
-                    <g class="bp-layer" data-bp-stage="3">
-                      <!-- Ground Mass & Upper Cantilever -->
-                      <polygon points="96,246 464,246 464,260 96,260" class="bp-fill-glow bp-draw bp-stroke-primary" stroke-width="1.4"/>
-                      <rect x="132" y="174" width="290" height="72" class="bp-draw bp-stroke-primary" stroke-width="1.8"/>
-                      <!-- Cantilevered Upper Slab -->
-                      <polygon points="88,128 388,128 408,144 108,144" class="bp-fill-glow bp-draw bp-stroke-gold" stroke-width="1.6"/>
-                      <rect x="148" y="144" width="210" height="30" class="bp-draw bp-stroke-primary" stroke-width="1.5"/>
-                      <!-- Colonnade Arches -->
-                      <path d="M156 246 V206 A18 18 0 0 1 192 206 V246" class="bp-draw bp-stroke-gold" stroke-width="1.4"/>
-                      <path d="M210 246 V206 A18 18 0 0 1 246 206 V246" class="bp-draw bp-stroke-gold" stroke-width="1.4"/>
-                      <path d="M264 246 V206 A18 18 0 0 1 300 206 V246" class="bp-draw bp-stroke-gold" stroke-width="1.4"/>
-                      <!-- Floor-to-Ceiling Glazing -->
-                      <rect x="322" y="188" width="84" height="58" class="bp-fill-glow bp-draw bp-stroke-primary" stroke-width="1.2"/>
-                    </g>
-
-                    <!-- Stage 4: Structural Grid, Footings, MEP & Landscape Details -->
-                    <g class="bp-layer" data-bp-stage="4">
-                      <!-- Structural Columns & Footings -->
-                      <line x1="132" y1="114" x2="132" y2="278" class="bp-draw bp-stroke-gold" stroke-width="1" stroke-dasharray="3 3"/>
-                      <line x1="255" y1="114" x2="255" y2="278" class="bp-draw bp-stroke-gold" stroke-width="1" stroke-dasharray="3 3"/>
-                      <line x1="378" y1="114" x2="378" y2="278" class="bp-draw bp-stroke-gold" stroke-width="1" stroke-dasharray="3 3"/>
-                      <rect x="124" y="260" width="16" height="10" class="bp-draw bp-stroke-gold" stroke-width="1.3"/>
-                      <rect x="247" y="260" width="16" height="10" class="bp-draw bp-stroke-gold" stroke-width="1.3"/>
-                      <rect x="370" y="260" width="16" height="10" class="bp-draw bp-stroke-gold" stroke-width="1.3"/>
-                      <!-- MEP Conduit Path -->
-                      <path d="M164 158 H342 V226 H430" class="bp-draw bp-stroke-gold" stroke-width="1.2" stroke-dasharray="5 3"/>
-                      <!-- Landscape Trees -->
-                      <circle cx="82" cy="222" r="18" class="bp-draw bp-stroke-muted" stroke-width="1.1"/>
-                      <circle cx="478" cy="224" r="15" class="bp-draw bp-stroke-muted" stroke-width="1.1"/>
-                      <text x="140" y="110" class="bp-fill-text">GRID A</text>
-                      <text x="262" y="110" class="bp-fill-text">GRID B</text>
-                      <text x="384" y="110" class="bp-fill-text">GRID C</text>
-                    </g>
-
-                    <!-- Stage 5: Site Visits, Execution & Completed Residence Glow -->
-                    <g class="bp-layer" data-bp-stage="5">
-                      <!-- Ambient Warm Illumination Inside Windows -->
-                      <rect x="158" y="196" width="32" height="48" class="bp-fill-glow"/>
-                      <rect x="212" y="196" width="32" height="48" class="bp-fill-glow"/>
-                      <rect x="266" y="196" width="32" height="48" class="bp-fill-glow"/>
-                      <!-- Site Visit Pins (2 Included Visits) -->
-                      <circle cx="204" cy="260" r="6" class="bp-fill-gold"/>
-                      <circle cx="204" cy="260" r="12" class="bp-draw bp-stroke-gold" stroke-width="1"/>
-                      <text x="166" y="290" class="bp-fill-text">VISIT 01 · STRUCTURE</text>
-
-                      <circle cx="364" cy="260" r="6" class="bp-fill-gold"/>
-                      <circle cx="364" cy="260" r="12" class="bp-draw bp-stroke-gold" stroke-width="1"/>
-                      <text x="326" y="290" class="bp-fill-text">VISIT 02 · HANDOVER</text>
-                    </g>
-                  </svg>
-
-                  <div class="journey-blueprint-caption">
-                    <span id="journeyBlueprintLabel" class="journey-blueprint-label">01 · Site Contours & Design Brief</span>
-                    <span class="journey-blueprint-label">30 Working Days Target</span>
-                  </div>
-                </div>
-
-                <div class="journey-progress-rail" aria-hidden="true">
-                  <div id="journeyProgressFill" class="journey-progress-fill"></div>
-                </div>
-
-                <div class="journey-nav-dots" role="navigation" aria-label="Contract workflow stages">
-                  <button type="button" class="journey-dot-btn active" aria-current="step">
-                    <span class="journey-dot-num">01</span>
-                    <span class="journey-dot-title">Brief</span>
-                  </button>
-                  <button type="button" class="journey-dot-btn">
-                    <span class="journey-dot-num">02</span>
-                    <span class="journey-dot-title">2D Plan</span>
-                  </button>
-                  <button type="button" class="journey-dot-btn">
-                    <span class="journey-dot-num">03</span>
-                    <span class="journey-dot-title">3D & Mood</span>
-                  </button>
-                  <button type="button" class="journey-dot-btn">
-                    <span class="journey-dot-num">04</span>
-                    <span class="journey-dot-title">Technical</span>
-                  </button>
-                  <button type="button" class="journey-dot-btn">
-                    <span class="journey-dot-num">05</span>
-                    <span class="journey-dot-title">Site & Keys</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Scrolling Right: Detailed Contract Phases -->
-            <div class="journey-steps-col">
-              <!-- Phase 1 -->
-              <article class="journey-step is-active" data-step="1">
-                <div class="journey-step-header">
-                  <span class="journey-step-phase">Phase 01 · Design Brief & Discovery</span>
-                  <span class="journey-step-payment">Advance Payment</span>
-                </div>
-                <h3 class="journey-step-title">Understanding Your Lifestyle & Plot</h3>
-                <div class="journey-step-subtitle">Commences upon receipt of the initial token advance</div>
-                <ul class="journey-step-list">
-                  <li>Preliminary design discussions to understand your lifestyle, tastes, daily rituals, and architectural goals.</li>
-                  <li>Area programming, curated mood boards, and reference inspirations tailored to your dream residence.</li>
-                  <li>Design development is targeted within <strong>30 working days</strong> from advance receipt (assuming moderate revisions).</li>
-                </ul>
-                <div class="journey-step-gate">
-                  <span class="journey-gate-dot"></span>
-                  <span>Gate: Google Meet walkthrough & approval before Phase 02</span>
-                </div>
-              </article>
-
-              <!-- Phase 2 -->
-              <article class="journey-step" data-step="2">
-                <div class="journey-step-header">
-                  <span class="journey-step-phase">Phase 02 · Conceptual & 2D Layout</span>
-                  <span class="journey-step-payment">20% on Initial Draft</span>
-                </div>
-                <h3 class="journey-step-title">Zoning, Massing & Statutory Plans</h3>
-                <div class="journey-step-subtitle">Shaping spatial flow, proportions, and regulatory compliance</div>
-                <ul class="journey-step-list">
-                  <li>Site analysis, spatial zoning, building outline, entrances, and an initial massing model showing form and scale.</li>
-                  <li>Detailed 2D master plan and floor layouts with furniture, room-wise area calculations, levels, and dimensions.</li>
-                  <li>Supporting structures (gates, boundary walls, garage, security/utility rooms) plus submission drawings aligned with regulations.</li>
-                </ul>
-                <div class="journey-step-gate">
-                  <span class="journey-gate-dot"></span>
-                  <span>Gate: Google Meet review & sign-off before 3D visualization</span>
-                </div>
-              </article>
-
-              <!-- Phase 3 -->
-              <article class="journey-step" data-step="3">
-                <div class="journey-step-header">
-                  <span class="journey-step-phase">Phase 03 · 3D Views & Interior Atmosphere</span>
-                  <span class="journey-step-payment">50% incl. Advance on Finalization</span>
-                </div>
-                <h3 class="journey-step-title">Visualizing Every Volume & Surface</h3>
-                <div class="journey-step-subtitle">Realistic exterior renders, SketchUp models & bespoke interiors</div>
-                <ul class="journey-step-list">
-                  <li>Realistic exterior 3D renders and SketchUp models detailing staircases, handrails, doors, boundary walls, and gates.</li>
-                  <li>Interior mood board presentation, 2D interior layouts, color palette, lighting, and 3D interior views with custom pieces.</li>
-                  <li>Reasonable fine-tuning revisions are included; major post-approval concept redesigns incur additional charges.</li>
-                </ul>
-                <div class="journey-step-gate">
-                  <span class="journey-gate-dot"></span>
-                  <span>Gate: Final Plan & 3D approval via Google Meet</span>
-                </div>
-              </article>
-
-              <!-- Phase 4 -->
-              <article class="journey-step" data-step="4">
-                <div class="journey-step-header">
-                  <span class="journey-step-phase">Phase 04 · Working, Structural & MEP</span>
-                  <span class="journey-step-payment">20% on Structural Commencement</span>
-                </div>
-                <h3 class="journey-step-title">Engineering Down to the Millimeter</h3>
-                <div class="journey-step-subtitle">Execution-ready drawings for contractors and site engineers</div>
-                <ul class="journey-step-list">
-                  <li>Site survey scale drawings, safety-reviewed structural plans, and custom details for stairs, handrails, walls, and nameboards.</li>
-                  <li>Basic MEP detail drawings (power, lighting, switches, water supply, drainage, sanitary fixtures) and eco-friendly landscape planning.</li>
-                  <li>Specialized consultants (MEP, HVAC, Pool/Waterbody, Solar, Lift, Smart Automation, Waste) coordinated at client expense when required.</li>
-                </ul>
-                <div class="journey-step-gate">
-                  <span class="journey-gate-dot"></span>
-                  <span>Delivered via personal meeting, phone conference, or email</span>
-                </div>
-              </article>
-
-              <!-- Phase 5 -->
-              <article class="journey-step" data-step="5">
-                <div class="journey-step-header">
-                  <span class="journey-step-phase">Phase 05 · Site Visits & Completion</span>
-                  <span class="journey-step-payment">10% on Project Completion</span>
-                </div>
-                <h3 class="journey-step-title">Guided Execution & Handover</h3>
-                <div class="journey-step-subtitle">Coordinating with contractors until your home stands complete</div>
-                <ul class="journey-step-list">
-                  <li>Drawings and specifications shared directly with contractors and vendors to keep execution faithful to the design.</li>
-                  <li><strong>Up to 2 scheduled site visits</strong> included—conducted by the Lead Architect (or Site Engineer if unavailable) to monitor quality and resolve site issues.</li>
-                  <li>Additional site visits available at ₹3,500/visit; final architectural photography & videography scheduled with your approval.</li>
-                </ul>
-                <div class="journey-step-gate">
-                  <span class="journey-gate-dot"></span>
-                  <span>Milestone complete: Keys to a timeless living sanctuary</span>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <!-- Key Contract Terms & Conditions Summary -->
-          <div class="contract-terms-wrap">
-            <div class="section-header" style="margin-bottom: 32px;">
-              <span class="mono-tag">Contract Transparency</span>
-              <h3 class="heading-h2">Key Terms & Client Commitments</h3>
-            </div>
-
-            <div class="contract-terms-grid">
-              <div class="term-card">
-                <span class="term-card-tag">01 · Timeline & Validity</span>
-                <h4 class="term-card-title">30-Working-Day Design Cycle</h4>
-                <p class="term-card-desc">
-                  Work begins upon token advance receipt, targeting 30 working days for design development with moderate revisions. Issued quotations remain valid for one month.
-                </p>
-              </div>
-
-              <div class="term-card">
-                <span class="term-card-tag">02 · Approvals & Revisions</span>
-                <h4 class="term-card-title">Stage-by-Stage Google Meets</h4>
-                <p class="term-card-desc">
-                  Each stage ends with a Google Meet walkthrough for your approval. Reasonable adjustments are welcomed; full concept redesigns after approval or extra physical models/walkthroughs carry extra fees.
-                </p>
-              </div>
-
-              <div class="term-card">
-                <span class="term-card-tag">03 · Consultants & Site Scope</span>
-                <h4 class="term-card-title">2 Site Visits & Clear Boundaries</h4>
-                <p class="term-card-desc">
-                  2 stage-aligned site visits are included (extra visits ₹3,500 each). Specialized consultants (MEP, HVAC, Pool, Solar, Lift, Automation) and third-party/authority delays sit outside base fees.
-                </p>
-              </div>
-            </div>
-
-            <div class="journey-cta-row">
-              <div>
-                <div class="mono-tag" style="color: var(--accent-gold); margin-bottom: 4px;">Ready to Begin?</div>
-                <p style="font-size: 1rem; color: var(--text-primary);">
-                  Discuss your plot, timeline, and dream residence directly with our Calicut studio.
-                </p>
-              </div>
-              <a href="contact.html" class="btn-inquire-cta">Commission Your Home</a>
+          <div class="cover-base">
+            <a class="explore" href="#contract-journey"><span class="circle">↓</span> Explore our process</a>
+            <div class="gallery" hidden>
+              <span class="gallery-caption" aria-live="polite">
+                <a href="work.html#prj-solis">Villa Solis &amp; Colonnade</a>
+                <span class="count">01 <span></span> 03</span>
+              </span>
+              <button type="button" class="circle" aria-label="Previous project">←</button>
+              <button type="button" class="circle" aria-label="Next project">→</button>
             </div>
           </div>
         </div>
       </section>
+
+      <section class="container process" id="contract-journey" aria-labelledby="process-title">
+        <div class="chapter-head">
+          <div>
+            <p class="eyebrow">Our process</p>
+            <h2 id="process-title">How we <em>work.</em></h2>
+          </div>
+          <p>Follow a project from the first conversation to the building site. Each design stage ends with a Google Meet call to review the work, make changes and get your approval.</p>
+        </div>
+        <dialog class="enlarged" aria-label="Enlarged drawing">
+          <div class="magnifier"></div>
+          <form method="dialog"><button aria-label="Close enlarged view">×</button></form>
+        </dialog>
+        <div class="guide">
+          <nav aria-label="Project stages" class="stage-index" hidden></nav>
+          <div class="stage-pages">
+            <article class="stage" data-label="Brief" id="stage-1">
+              <figure>
+                <svg class="drawing" viewBox="0 0 560 390" aria-hidden="true">
+                  <defs>
+                    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".9" fill="#988a76"/></pattern>
+                    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#af8958" stroke-width="2"/></pattern>
+                  </defs>
+                  <path fill="url(#dots)" opacity=".46" d="M0 0h560v390H0z"/>
+                  <g class="ink" opacity=".38">
+                    <path transform="translate(0 0)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(13 8)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(26 16)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(39 24)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(52 32)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(65 40)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(78 48)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(91 56)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(104 64)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                    <path transform="translate(117 72)" d="M-180 313 Q-53 310 -26 184 T122 46 T284 -114 M180 405 Q184 310 299 308 T450 199 T606 80"/>
+                  </g>
+                  <path class="ink trace" stroke-dasharray="6 5" d="M72 81L429 33L498 288L132 352Z"/>
+                  <g class="ink">
+                    <path d="M483 85V39L477 54L489 54L483 39M256 382V291M249 302L256 291L263 302"/>
+                    <path d="M160 142L258 214L386 141M258 214L353 266" stroke-dasharray="4 5"/>
+                  </g>
+                  <g class="zones">
+                    <circle cx="163" cy="143" r="62" fill="#c7cbb0"/>
+                    <circle cx="375" cy="143" r="72" fill="#cfbda5"/>
+                    <circle cx="353" cy="266" r="51" fill="url(#grain)"/>
+                    <circle cx="258" cy="214" r="84" fill="#e5c597"/>
+                  </g>
+                  <g class="labels">
+                    <text x="483" y="30">N</text><text x="163" y="144">Garden</text>
+                    <text x="375" y="144">Bedrooms</text><text x="363" y="268">Kitchen</text>
+                    <text x="256" y="217">Living</text><text x="300" y="371">Entry</text>
+                  </g>
+                </svg>
+                <figcaption>Fig. 01 &nbsp; / &nbsp; Room relationships</figcaption>
+              </figure>
+              <div class="stage-copy">
+                <h3 tabindex="-1">The design brief</h3>
+                <p>What should opening your front door feel like? We start with the people who will use the space, their routines and the rooms they need. We agree on a budget and priorities before drawing walls.</p>
+                <h4>What you receive</h4>
+                <p>A room list with target areas, a mood board and reference images.</p>
+                <h4>Your part</h4>
+                <p>Check what’s essential, what can wait and which spaces should connect.</p>
+              </div>
+            </article>
+            <article class="stage" data-label="Concept" id="stage-2">
+              <figure>
+                <svg class="drawing" viewBox="0 0 560 390" aria-hidden="true">
+                  <g class="ink">
+                    <path d="M24 221L320 75L536 174L240 331Z" fill="#d6d6bf"/>
+                    <path d="M24 221v7l216 110v-7M240 338l296-157v-7M534 195L239 352L24 242"/>
+                    <path d="M74 221L320 100L487 175L240 307Z" stroke-dasharray="5 4"/>
+                    <path d="M210 227l99-50 91 42-98 51Z" fill="#f6efe0"/>
+                    <path d="M332 252l38-19 23 11-38 20Z" fill="#adbfbd"/>
+                    <g class="rise">
+                      <path d="M110 163L321 61L398 95L186 200Z" fill="#fffdf5"/>
+                      <path d="M110 163v55l76 38v-56Z" fill="#bba88c"/>
+                      <path d="M186 200v56l212-108V95Z" fill="#dfcdb3"/>
+                      <path d="M254 114l68-33 126 57-67 34Z" fill="#faf7ed"/>
+                      <path d="M254 114v60l127 61v-63Z" fill="#bba88c"/>
+                      <path d="M381 172v63l67-35v-62Z" fill="#dfcdb3"/>
+                    </g>
+                    <path d="M64 127V85l67-32M177 293l-3 36-32 17M452 220l39 22v21" stroke-dasharray="4 4"/>
+                  </g>
+                  <g class="labels">
+                    <text x="157" y="49">Private</text><text x="118" y="361">Entry</text><text x="490" y="280">Terrace</text>
+                  </g>
+                </svg>
+                <figcaption>Fig. 02 &nbsp; / &nbsp; Building volumes</figcaption>
+              </figure>
+              <div class="stage-copy">
+                <h3 tabindex="-1">Concept design</h3>
+                <p>We study the slope, sun, breeze, views and road access. We group spaces into zones, place the entrance and test the building’s size and shape with a simple 3D model.</p>
+                <h4>What you receive</h4>
+                <p>A site diagram, building outline and a model of the main volumes.</p>
+                <h4>Your part</h4>
+                <p>Imagine arriving from the road. Decide where you want privacy, daylight and a view.</p>
+              </div>
+            </article>
+            <article class="stage" data-label="Floor plans" id="stage-3">
+              <figure>
+                <svg class="drawing" viewBox="0 0 560 390" aria-hidden="true">
+                  <g class="ink">
+                    <path d="M80 66H480V296H80Z" fill="#fbf8ef"/>
+                    <path d="M80 66H480V296H269M225 296H80ZM228 66V180H80M228 180V199M228 239V296M371 66V135M371 167V180H349M308 180H269M371 180V212M371 248V296" stroke-width="5"/>
+                    <path d="M228 199h-40a40 40 0 0 0 40 40M371 135h32a32 32 0 0 1-32 32M371 212h-36a36 36 0 0 0 36 36M269 296v-44a44 44 0 0 0-44 44M349 180v-41a41 41 0 0 0-41 41M191 180v-39a39 39 0 0 0-39 39"/>
+                    <path stroke="#fbf8ef" stroke-width="6" d="M152 180H191M102 66H200M258 66H344M480 90V155M264 296H348"/>
+                    <path d="M102 66H200M258 66H344M480 90V155M269 296H348M80 296V330H371V296M80 305H371M80 313H371M80 321H371"/>
+                    <g fill="#f2ebdc">
+                      <path d="M88 87H164V157H88ZM92 91h15v29H92ZM92 124h15v29H92ZM116 87v70M123 87v70"/>
+                      <path d="M224 72v71h-18V72ZM234 73h130v19H234ZM389 75h82v92H389ZM396 81h68v45h-68Z"/>
+                      <path d="M88 191h54v21h-54ZM92 212h20v48H92ZM112 258h30v20h-30ZM136 228h28v24h-28Z"/>
+                      <path d="M268 104h54v19h-54ZM282 95v9m25-9v9M282 123v10m25-10v10M379 190h94v98h-94Z"/>
+                      <path d="M387 190v98"/><path d="M396 190v98"/><path d="M405 190v98"/><path d="M414 190v98"/><path d="M423 190v98"/><path d="M432 190v98"/><path d="M441 190v98"/><path d="M450 190v98"/><path d="M459 190v98"/><path d="M468 190v98"/>
+                      <path d="M393 239h65l-7-6m7 6-7 6"/>
+                    </g>
+                    <path class="trace" d="M245 353V219H186M245 219h84V159" stroke="#bf643b" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+                    <path d="M80 56V25M228 56V25M480 56V25M74 37H488M509 66V296M490 66H524M490 296H524"/>
+                    <g class="labels"><text x="155" y="25">3.70 m</text><text x="355" y="25">6.30 m</text><text transform="translate(525 180) rotate(90)">5.75 m</text>
+                      <text x="179" y="282">Living</text><text x="402" y="357">Stairs</text><text x="280" y="364">Entry</text>
+                    </g>
+                  </g>
+                </svg>
+                <figcaption>Fig. 03 &nbsp; / &nbsp; Furnished floor plan</figcaption>
+              </figure>
+              <div class="stage-copy">
+                <h3 tabindex="-1">Preliminary design</h3>
+                <p>We work out how each floor fits together, down to the space around a dining table. We locate any garage, gatehouse or other supporting buildings on the master plan.</p>
+                <h4>What you receive</h4>
+                <p>Furnished 2D floor plans with room areas, levels, dimensions and a site plan.</p>
+                <h4>Your part</h4>
+                <p>Trace a route from the entry to the kitchen. Check door swings, storage and furniture clearances before we develop the 3D views.</p>
+              </div>
+            </article>
+            <article class="stage" data-label="3D views" id="stage-4">
+              <figure>
+                <img src="assets/images/exterior_twilight.webp" srcset="assets/images/exterior_twilight-720.webp 720w, assets/images/exterior_twilight.webp 1376w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" width="1376" height="768" alt="A lit glass pavilion and reflecting pool at twilight">
+                <figcaption>Fig. 04 &nbsp; / &nbsp; Exterior study</figcaption>
+              </figure>
+              <div class="stage-copy">
+                <h3 tabindex="-1">3D visualisation</h3>
+                <p>We walk through the approved concept in SketchUp and prepare exterior views from several angles. For interiors, we use the mood board and furniture layout to test finishes, lighting and fixtures room by room.</p>
+                <h4>What you receive</h4>
+                <p>Realistic views of the building and site, plus the interior views agreed in your proposal.</p>
+                <h4>Your part</h4>
+                <p>Compare the views with the plans. Confirm the windows, materials and overall design before signing off.</p>
+              </div>
+            </article>
+            <article class="stage" data-label="Drawings" id="stage-5">
+              <figure>
+                <svg class="drawing" viewBox="0 0 560 390" aria-hidden="true">
+                  <g class="ink">
+                    <path d="M80 66H480V296H80Z" fill="#fbf8ef"/>
+                    <path d="M80 66H480V296H269M225 296H80ZM228 66V180H80M228 180V199M228 239V296M371 66V135M371 167V180H349M308 180H269M371 180V212M371 248V296" stroke-width="5"/>
+                    <path d="M228 199h-40a40 40 0 0 0 40 40M371 135h32a32 32 0 0 1-32 32M371 212h-36a36 36 0 0 0 36 36M269 296v-44a44 44 0 0 0-44 44M349 180v-41a41 41 0 0 0-41 41M191 180v-39a39 39 0 0 0-39 39"/>
+                    <path stroke="#fbf8ef" stroke-width="6" d="M152 180H191M102 66H200M258 66H344M480 90V155M264 296H348"/>
+                    <path d="M102 66H200M258 66H344M480 90V155M269 296H348M80 296V330H371V296M80 305H371M80 313H371M80 321H371"/>
+
+                    <g stroke-dasharray="9 4 2 4">
+                      <path d="M80 35V353"/><path d="M228 35V353"/><path d="M371 35V353"/><path d="M480 35V353"/>
+                      <path d="M52 66H530"/><path d="M52 180H530"/><path d="M52 296H530"/>
+                    </g>
+                    <g fill="#f6f1e7"><circle cx="80" cy="25" r="14"/><circle cx="228" cy="25" r="14"/><circle cx="371" cy="25" r="14"/><circle cx="480" cy="25" r="14"/><circle cx="36" cy="66" r="14"/><circle cx="36" cy="180" r="14"/><circle cx="36" cy="296" r="14"/></g>
+                    <g class="labels"><text x="80" y="26">A</text><text x="228" y="26">B</text><text x="371" y="26">C</text><text x="480" y="26">D</text><text x="36" y="67">1</text><text x="36" y="181">2</text><text x="36" y="297">3</text></g>
+                    <defs><g id="footing"><path d="M-17 -17h34v34h-34Z" fill="#dbc3a2"/><path d="M-6 -6h12v12h-12Z" fill="#45433d"/></g></defs>
+                    <g class="zones">
+                      <use href="#footing" x="80" y="66"/>
+                      <use href="#footing" x="80" y="180"/>
+                      <use href="#footing" x="80" y="296"/>
+                      <use href="#footing" x="228" y="66"/>
+                      <use href="#footing" x="228" y="180"/>
+                      <use href="#footing" x="228" y="296"/>
+                      <use href="#footing" x="371" y="66"/>
+                      <use href="#footing" x="371" y="180"/>
+                      <use href="#footing" x="371" y="296"/>
+                      <use href="#footing" x="480" y="66"/>
+                      <use href="#footing" x="480" y="180"/>
+                      <use href="#footing" x="480" y="296"/>
+                    </g>
+                    <path d="M228 296l47 53h55M371 180l-43 46h-29" stroke="#ae552b"/>
+                    <g class="labels"><text x="365" y="350">Footing</text><text x="270" y="228">C2</text></g>
+                  </g>
+                </svg>
+                <figcaption>Fig. 05 &nbsp; / &nbsp; Foundation and column grid</figcaption>
+              </figure>
+              <div class="stage-copy">
+                <h3 tabindex="-1">Technical drawings</h3>
+                <p>We check survey measurements, prepare scaled working drawings and coordinate with civil and structural engineers. We develop the foundation, column grid, stairs and details such as handrails, doors and gates.</p>
+                <h4>What you receive</h4>
+                <p>Dimensioned drawings for your contractor and plans for submission to the local authority as agreed.</p>
+                <h4>Your part</h4>
+                <p>Provide property documents and the site details needed for submission. Confirm the plan and levels match the approved design.</p>
+              </div>
+            </article>
+            <article class="stage" data-label="Services" id="stage-6">
+              <figure>
+                <svg class="drawing" viewBox="0 0 560 390" aria-hidden="true">
+                  <g class="ink">
+                    <path d="M80 66H480V296H80Z" fill="#fbf8ef"/>
+                    <path d="M80 66H480V296H269M225 296H80ZM228 66V180H80M228 180V199M228 239V296M371 66V135M371 167V180H349M308 180H269M371 180V212M371 248V296" stroke-width="5"/>
+                    <path d="M228 199h-40a40 40 0 0 0 40 40M371 135h32a32 32 0 0 1-32 32M371 212h-36a36 36 0 0 0 36 36M269 296v-44a44 44 0 0 0-44 44M349 180v-41a41 41 0 0 0-41 41M191 180v-39a39 39 0 0 0-39 39"/>
+                    <path stroke="#fbf8ef" stroke-width="6" d="M152 180H191M102 66H200M258 66H344M480 90V155M264 296H348"/>
+                    <path d="M102 66H200M258 66H344M480 90V155M269 296H348M80 296V330H371V296M80 305H371M80 313H371M80 321H371"/>
+                    <g fill="#f2ebdc">
+                      <path d="M88 87H164V157H88ZM92 91h15v29H92ZM92 124h15v29H92ZM116 87v70M123 87v70"/>
+                      <path d="M224 72v71h-18V72ZM234 73h130v19H234ZM389 75h82v92H389ZM396 81h68v45h-68Z"/>
+                      <path d="M88 191h54v21h-54ZM92 212h20v48H92ZM112 258h30v20h-30ZM136 228h28v24h-28Z"/>
+                      <path d="M268 104h54v19h-54ZM282 95v9m25-9v9M282 123v10m25-10v10M379 190h94v98h-94Z"/>
+                      <path d="M387 190v98"/><path d="M396 190v98"/><path d="M405 190v98"/><path d="M414 190v98"/><path d="M423 190v98"/><path d="M432 190v98"/><path d="M441 190v98"/><path d="M450 190v98"/><path d="M459 190v98"/><path d="M468 190v98"/>
+                      <path d="M393 239h65l-7-6m7 6-7 6"/>
+                    </g>
+                    <path class="trace" d="M100 185H155V118M155 185V239H304V210H418V120H301V90" stroke="#b85e30" stroke-width="3" pathLength="1"/>
+                    <g fill="#ffdc8e"><g transform="translate(155 118)"><circle r="10"/><path d="M-7 -7l14 14m0-14L-7 7"/></g><g transform="translate(155 239)"><circle r="10"/><path d="M-7 -7l14 14m0-14L-7 7"/></g><g transform="translate(304 210)"><circle r="10"/><path d="M-7 -7l14 14m0-14L-7 7"/></g><g transform="translate(418 120)"><circle r="10"/><path d="M-7 -7l14 14m0-14L-7 7"/></g><g transform="translate(301 120)"><circle r="10"/><path d="M-7 -7l14 14m0-14L-7 7"/></g><g transform="translate(418 210)"><circle r="10"/><path d="M-7 -7l14 14m0-14L-7 7"/></g></g>
+                    <path fill="#7d988b" d="M94 179h12v12H94ZM295 84h12v12h-12ZM161 350h12v12h-12Z"/>
+                    <circle cx="315" cy="356" r="9" fill="#ffdc8e"/><path d="M309 350l12 12m0-12-12 12"/>
+                    <g class="labels"><text x="229" y="358">Power point</text><text x="354" y="358">Light</text></g>
+                  </g>
+                </svg>
+                <figcaption>Fig. 06 &nbsp; / &nbsp; Lighting and power layout</figcaption>
+              </figure>
+              <div class="stage-copy">
+                <h3 tabindex="-1">Services & landscape</h3>
+                <p>We place lights, switches and sockets against furniture layouts, then map water supply, sanitary fixtures and drainage. Outside, we consider soil and climate when locating planting and patios.</p>
+                <h4>What you receive</h4>
+                <p>Basic electrical and plumbing drawings, plus a layout for landscape coordination where included.</p>
+                <h4>Your part</h4>
+                <p>Check points beside beds, worktops and appliances. Agree which specialist consultants you need and their separate costs.</p>
+              </div>
+            </article>
+            <article class="stage" data-label="On site" id="stage-7">
+              <figure>
+                <img src="assets/images/interior_shadows.webp" srcset="assets/images/interior_shadows-720.webp 720w, assets/images/interior_shadows.webp 1376w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" width="1376" height="768" alt="Timber ceiling and limestone finishes in a sunlit living space">
+                <figcaption>Fig. 07 &nbsp; / &nbsp; Interior finishes</figcaption>
+              </figure>
+              <div class="stage-copy">
+                <h3 tabindex="-1">Site visits & completion</h3>
+                <p>We share the drawings with your contractor and vendors. At agreed milestones, our architect or site engineer visits to compare the work with the design and resolve questions with the team.</p>
+                <h4>What you receive</h4>
+                <p>Guidance on site and clarifications on details, from stair edges to the final finishes.</p>
+                <h4>Your part</h4>
+                <p>Coordinate access with your contractor. Review outstanding items with the team and settle the final instalment at completion.</p>
+              </div>
+            </article>
+          </div>
+          <div class="pager" hidden>
+            <button class="previous" type="button">← &nbsp; Previous</button>
+            <span class="counter" aria-live="polite"></span>
+            <button class="forward" type="button">Next &nbsp; →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="practical" id="questions" aria-labelledby="questions-title">
+        <div class="container questions">
+          <div>
+            <p class="eyebrow">Project essentials</p>
+            <h2 id="questions-title">Before you <em>begin.</em></h2>
+            <p>Your proposal sets out the scope, fees and dates for your site. These examples show how a project can be structured.</p>
+          </div>
+          <div class="answers">
+            <details>
+              <summary>What should I bring to the first meeting?</summary>
+              <p>Bring your site location, any survey or plot measurements you have, a rough budget and your preferred timeline. A list of rooms and a few images of spaces you like help us understand your priorities. Tell us what you want to avoid, too.</p>
+            </details>
+            <details>
+              <summary>When does work start and how long does it take?</summary>
+              <p>We begin the brief once we receive the agreed advance. A typical proposal allows one month to accept the quote and about 30 working days for design development with moderate revisions. Construction has its own schedule. Extra revisions, authority reviews and contractor or supplier delays can affect dates.</p>
+            </details>
+            <details>
+              <summary>How are design fees paid?</summary>
+              <p>We agree the fee in writing. You pay an advance before the brief. In this example, we deduct that advance from the 50% due when you approve the design.</p>
+              <dl class="fees">
+                <dt>Initial draft delivered</dt><dd>20%</dd>
+                <dt>Final plan and 3D views approved, including the advance</dt><dd>50%</dd>
+                <dt>Structural work begins</dt><dd>20%</dd>
+                <dt>Project complete</dt><dd>10%</dd>
+              </dl>
+            </details>
+            <details>
+              <summary>What if I want to change the design?</summary>
+              <p>We include reasonable adjustments during reviews. Moving a wardrobe while we refine a bedroom is one example. Replacing the entire layout or changing the concept after approval can mean a new fee and a revised timeline.</p>
+            </details>
+            <details>
+              <summary>Which services cost extra?</summary>
+              <p>Basic electrical and plumbing layouts are part of the drawing package where specified. You pay separately for specialist consultants, such as mechanical, electrical and plumbing engineers, landscape architects or specialists in air conditioning, pools, lifts, solar power, waste systems and automation.</p>
+              <p>Special drawings, additional views, physical models and animated walkthroughs are available for an extra fee.</p>
+            </details>
+            <details>
+              <summary>Who visits the site and who gets the drawings?</summary>
+              <p>An example package includes two visits by the lead architect or site engineer, timed to construction milestones. We agree the cost of additional visits with you. Your contractor manages day-to-day construction.</p>
+              <p>We share drawings with you, your contractor and relevant vendors by email and discuss details in meetings or by phone. We also coordinate any project photography or filming with you in advance.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <div class="container closing">
+        <h2>Tell us about <em>your site.</em></h2>
+        <a class="btn-inquire-cta" href="contact.html">Start a project ↗</a>
+      </div>
     </main>
+
 
     <!-- ====================================================================
          SITE FOOTER
@@ -517,11 +437,12 @@
             <img src="assets/brand/logo-dark.png?v=2.0.0" alt="shu.ha.ri architecture studio" class="brand-logo-img dark-logo" style="margin-bottom: 16px;">
             <img src="assets/brand/logo-light.png?v=2.0.0" alt="shu.ha.ri architecture studio" class="brand-logo-img light-logo" style="margin-bottom: 16px;">
             <p class="text-subtle" style="max-width: 380px; font-size: 0.9rem;">
-              An architectural design studio led by Abin Thomas. Exploring the transition from foundation mastery to spatial transcendence.
+              Architecture, interiors and landscape design by Abin Thomas and his team in Calicut, Kerala.
             </p>
           </div>
 
           <ul class="footer-links-row">
+            <li><a href="#contract-journey" class="nav-link">Process</a></li>
             <li><a href="about.html" class="nav-link">About</a></li>
             <li><a href="work.html" class="nav-link">Work</a></li>
             <li><a href="founder.html" class="nav-link">Founder</a></li>
@@ -549,6 +470,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/app.js?v=2.4.0"></script>
+  <script src="js/app.js?v=3.0.0"></script>
 </body>
 </html>

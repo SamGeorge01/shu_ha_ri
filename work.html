@@ -18,54 +18,10 @@
   <script src="js/theme.js?v=1.0.0"></script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=2.3.0">
-  <link rel="stylesheet" href="css/components.css?v=2.3.0">
-  <!-- Critical Mobile-First Layout Guard (Protects against any cache or timing delays) -->
-  <style>
-    .desktop-header-cta,
-    .btn-whatsapp-minimal.desktop-header-cta,
-    .btn-inquire-cta.desktop-header-cta {
-      display: none !important;
-    }
-    @media (min-width: 993px) {
-      .desktop-header-cta,
-      .btn-whatsapp-minimal.desktop-header-cta,
-      .btn-inquire-cta.desktop-header-cta {
-        display: inline-flex !important;
-      }
-    }
-    @media (max-width: 992px) {
-      .site-header {
-        height: calc(68px + env(safe-area-inset-top, 0px)) !important;
-      }
-      .header-container {
-        padding: 0 16px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-      }
-      .brand-logo-img {
-        height: 44px !important;
-        width: auto !important;
-        max-width: 170px !important;
-      }
-      .mobile-nav-toggle {
-        display: flex !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=3.0.0">
+  <link rel="stylesheet" href="css/components.css?v=3.0.0">
 </head>
 <body>
-
-  <!-- Ambient Handmade Paper & Light Shadow Texture -->
-  <div class="bg-ambient-texture" aria-hidden="true"></div>
-
-  <!-- Architectural Millimeter Grid Markers -->
-  <div class="architectural-grid" aria-hidden="true">
-    <div class="grid-line"></div>
-    <div class="grid-line"></div>
-    <div class="grid-line"></div>
-  </div>
 
   <div class="site-wrap">
 
@@ -80,6 +36,7 @@
         </a>
 
         <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html#contract-journey" class="nav-link">Process</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
           <li><a href="work.html" class="nav-link active">Work</a></li>
           <li><a href="founder.html" class="nav-link">Founder</a></li>
@@ -92,7 +49,7 @@
               </svg>
               <span>WhatsApp (+91 9113947440)</span>
             </a>
-            <a href="contact.html" class="btn-inquire-cta mobile-drawer-cta">Commission Studio</a>
+            <a href="contact.html" class="btn-inquire-cta mobile-drawer-cta">Start a project</a>
             <div class="mono-tag" style="text-align: center; margin-top: 6px; font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.12em;">
               CALICUT
             </div>
@@ -117,16 +74,15 @@
             </svg>
           </button>
 
-          <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20would%20like%20to%20inquire%20about%20an%20architectural%20commission%20with%20shu.ha.ri." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal desktop-header-cta" title="Chat on WhatsApp (+91 9113947440)">
+          <a href="https://wa.me/919113947440?text=Hello%20Abin,%20I%20would%20like%20to%20inquire%20about%20an%20architectural%20commission%20with%20shu.ha.ri." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-minimal desktop-header-cta" aria-label="Chat on WhatsApp" title="Chat on WhatsApp (+91 9113947440)">
             <svg viewBox="0 0 24 24">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.06c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.23-4.29c0-4.48 3.64-8.12 8.12-8.12 2.17 0 4.21.85 5.75 2.38a8.07 8.07 0 0 1 2.37 5.74c0 4.48-3.65 8.13-8.12 8.13zm4.45-6.09c-.24-.12-1.45-.72-1.67-.8-.23-.09-.39-.12-.56.12-.17.24-.65.8-.8 0.97-.15.17-.3.2-.54.08-.24-.12-1.03-.38-1.96-1.21-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.3-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.17 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.66-1.16.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.46-.29z"/>
             </svg>
-            <span>WhatsApp</span>
           </a>
 
-          <a href="contact.html" class="btn-inquire-cta desktop-header-cta">Inquire</a>
+          <a href="contact.html" class="btn-inquire-cta desktop-header-cta">Start a project ↗</a>
 
-          <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          <button class="mobile-nav-toggle" id="mobileNavToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle Navigation">
             <span></span>
             <span></span>
           </button>
@@ -161,9 +117,9 @@
           <div class="portfolio-grid">
 
             <!-- Project: Villa Solis (Span 7) -->
-            <article class="project-card span-7" data-category="residence" data-project-id="prj-solis">
+            <article class="project-card span-7" data-category="residence" data-project-id="prj-solis" id="prj-solis" tabindex="0" role="button" aria-haspopup="dialog">
               <div class="project-media-wrapper">
-                <img src="assets/images/hero_villa.jpg" alt="Villa Solis & Colonnade" class="project-img" loading="lazy">
+                <img src="assets/images/hero_villa.webp" srcset="assets/images/hero_villa-720.webp 720w, assets/images/hero_villa.webp 1376w" sizes="(max-width: 768px) 100vw, 58vw" alt="Villa Solis & Colonnade" class="project-img" loading="lazy">
                 <div class="project-view-indicator">View</div>
               </div>
               <div class="project-meta-row">
@@ -178,9 +134,9 @@
             </article>
 
             <!-- Project: Zen Courtyard House (Span 5) -->
-            <article class="project-card span-5" data-category="courtyard" data-project-id="prj-courtyard">
+            <article class="project-card span-5" data-category="courtyard" data-project-id="prj-courtyard" id="prj-courtyard" tabindex="0" role="button" aria-haspopup="dialog">
               <div class="project-media-wrapper">
-                <img src="assets/images/courtyard_aerial.jpg" alt="The Zen Courtyard House" class="project-img" loading="lazy">
+                <img src="assets/images/courtyard_aerial.webp" srcset="assets/images/courtyard_aerial-720.webp 720w, assets/images/courtyard_aerial.webp 1376w" sizes="(max-width: 768px) 100vw, 58vw" alt="The Zen Courtyard House" class="project-img" loading="lazy">
                 <div class="project-view-indicator">View</div>
               </div>
               <div class="project-meta-row">
@@ -195,9 +151,9 @@
             </article>
 
             <!-- Project: Monolith at Twilight (Span 12) -->
-            <article class="project-card span-12" data-category="sanctuary" data-project-id="prj-twilight">
+            <article class="project-card span-12" data-category="sanctuary" data-project-id="prj-twilight" id="prj-twilight" tabindex="0" role="button" aria-haspopup="dialog">
               <div class="project-media-wrapper">
-                <img src="assets/images/exterior_twilight.jpg" alt="Monolith at Twilight" class="project-img" loading="lazy">
+                <img src="assets/images/exterior_twilight.webp" srcset="assets/images/exterior_twilight-720.webp 720w, assets/images/exterior_twilight.webp 1376w" sizes="(max-width: 768px) 100vw, 58vw" alt="Monolith at Twilight" class="project-img" loading="lazy">
                 <div class="project-view-indicator">View</div>
               </div>
               <div class="project-meta-row">
@@ -212,9 +168,9 @@
             </article>
 
             <!-- Project: Pavilion of Shadows (Span 6) -->
-            <article class="project-card span-6" data-category="sanctuary" data-project-id="prj-shadows">
+            <article class="project-card span-6" data-category="sanctuary" data-project-id="prj-shadows" id="prj-shadows" tabindex="0" role="button" aria-haspopup="dialog">
               <div class="project-media-wrapper">
-                <img src="assets/images/interior_shadows.jpg" alt="Pavilion of Shadows & Oak" class="project-img" loading="lazy">
+                <img src="assets/images/interior_shadows.webp" srcset="assets/images/interior_shadows-720.webp 720w, assets/images/interior_shadows.webp 1376w" sizes="(max-width: 768px) 100vw, 58vw" alt="Pavilion of Shadows & Oak" class="project-img" loading="lazy">
                 <div class="project-view-indicator">View</div>
               </div>
               <div class="project-meta-row">
@@ -229,9 +185,9 @@
             </article>
 
             <!-- Project: Tectonic Materiality (Span 6) -->
-            <article class="project-card span-6" data-category="residence" data-project-id="prj-tectonics">
+            <article class="project-card span-6" data-category="residence" data-project-id="prj-tectonics" id="prj-tectonics" tabindex="0" role="button" aria-haspopup="dialog">
               <div class="project-media-wrapper">
-                <img src="assets/images/material_detail.jpg" alt="Tectonic Materiality Study" class="project-img" loading="lazy">
+                <img src="assets/images/material_detail.webp" srcset="assets/images/material_detail-720.webp 720w, assets/images/material_detail.webp 1200w" sizes="(max-width: 768px) 100vw, 58vw" alt="Tectonic Materiality Study" class="project-img" loading="lazy">
                 <div class="project-view-indicator">View</div>
               </div>
               <div class="project-meta-row">
@@ -294,7 +250,7 @@
             </div>
 
             <div class="material-preview-frame">
-              <img id="materialPreviewImg" src="assets/images/material_detail.jpg" alt="Material Detail">
+              <img id="materialPreviewImg" loading="lazy" src="assets/images/material_detail.webp" alt="Material Detail">
               <div class="material-caption-box">
                 <h4 id="materialPreviewName" style="font-size: 1.15rem; margin-bottom: 4px;">Unfilled Roman Travertine</h4>
                 <p id="materialPreviewProv" class="mono-tag" style="color: var(--accent-gold); margin-bottom: 8px;">Tivoli Quarries / Architectural Masonry</p>
@@ -312,13 +268,13 @@
          PROJECT DOSSIER MODAL / LIGHTBOX
          ==================================================================== -->
     <div id="projectModalBackdrop" class="modal-backdrop" aria-hidden="true">
-      <div class="modal-panel" role="dialog" aria-modal="true">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
         <button id="projectModalClose" class="modal-close-btn" aria-label="Close dossier">&times;</button>
 
         <span id="modalProjectTag" class="mono-tag" style="color: var(--accent-gold);">Private Residence</span>
         <h2 id="modalProjectTitle" class="heading-h2" style="margin-top: 8px;">Villa Solis & Colonnade</h2>
 
-        <img id="modalProjectImg" src="assets/images/hero_villa.jpg" alt="" class="modal-hero-img">
+        <img id="modalProjectImg" alt="" class="modal-hero-img">
 
         <div class="modal-specs-grid">
           <div>
@@ -375,11 +331,12 @@
             <img src="assets/brand/logo-dark.png?v=2.0.0" alt="shu.ha.ri architecture studio" class="brand-logo-img dark-logo" style="margin-bottom: 16px;">
             <img src="assets/brand/logo-light.png?v=2.0.0" alt="shu.ha.ri architecture studio" class="brand-logo-img light-logo" style="margin-bottom: 16px;">
             <p class="text-subtle" style="max-width: 380px; font-size: 0.9rem;">
-              An architectural design studio led by Abin Thomas. Exploring the transition from foundation mastery to spatial transcendence.
+              Architecture, interiors and landscape design by Abin Thomas and his team in Calicut, Kerala.
             </p>
           </div>
 
           <ul class="footer-links-row">
+            <li><a href="index.html#contract-journey" class="nav-link">Process</a></li>
             <li><a href="about.html" class="nav-link">About</a></li>
             <li><a href="work.html" class="nav-link">Work</a></li>
             <li><a href="founder.html" class="nav-link">Founder</a></li>
@@ -406,6 +363,6 @@
 
   </div>
 
-  <script src="js/app.js?v=2.4.0"></script>
+  <script src="js/app.js?v=3.0.0"></script>
 </body>
 </html>

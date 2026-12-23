@@ -1,78 +1,33 @@
 # shu.ha.ri architecture studio
 
-> **Learn. Experiment. Transcend.**  
-> *Bespoke Architectural Design Firm Website (1st Iteration)*
+This static site introduces Abin Thomas’s Calicut practice and explains how clients participate in a project. It uses HTML, CSS and JavaScript with no build step.
 
----
+## Preview
 
-## 🏛 Overview
+From the repository root, run `python -m http.server 3000 --bind 127.0.0.1` and open [the homepage](http://127.0.0.1:3000/).
 
-This repository hosts the official static website for **shu.ha.ri architecture studio**. The visual identity and spatial philosophy are built on the principles of **守・破・離 (Shu-Ha-Ri)**:
+## Share the guide
 
-1. **Shu (守) — Learn:** Mastering fundamentals, site orientation, physics, and classical proportion.
-2. **Ha (破) — Experiment:** Exploring possibilities, innovating structural solutions, daring cantilevers, and dissolving interior/exterior boundaries.
-3. **Ri (離) — Transcend:** Transcending convention to create bespoke, timeless living monuments.
+Use the path after your website address to link directly to a topic.
 
----
+| Path | Topic |
+| --- | --- |
+| `/#contract-journey` | Process overview |
+| `/#stage-1` | Design brief |
+| `/#stage-2` | Concept and massing |
+| `/#stage-3` | Preliminary design and furnished floor plans |
+| `/#stage-4` | 3D visualisation |
+| `/#stage-5` | Working, submission and structural drawings |
+| `/#stage-6` | Building services and landscape |
+| `/#stage-7` | Site visits and completion |
+| `/#questions` | Preparation, timing, fees, changes and site support |
 
-## 📁 Repository Structure
+## Maintain the site
 
-```
-shu_ha_ri/
-├── index.html                  # Main editorial showcase application
-├── css/
-│   ├── style.css               # Design system tokens, typography, grid, themes
-│   └── components.css          # Navigation, hero, modal dossier, material swatches
-├── js/
-│   └── app.js                  # Interactive engine: clock, theme toggle, modals, brief builder
-└── assets/
-    ├── brand/
-    │   ├── logo-dark.png       # Extracted official studio brandmark (charcoal)
-    │   ├── logo-light.png      # Official brandmark for dark mode / nocturne theme
-    │   ├── logo.svg            # Scalable vector logo component
-    │   └── favicon.svg         # Architectural monogram icon
-    └── images/
-        ├── paper_texture.jpg   # Japanese washi plaster & sunlight leaf shadow texture
-        ├── hero_villa.jpg      # Commission 01 (Cantilevered pool & colonnade)
-        ├── courtyard_aerial.jpg# Commission 02 (Zen courtyard & lap pool)
-        ├── exterior_twilight.jpg # Commission 03 (Monolithic linear pavilion)
-        ├── interior_shadows.jpg# Commission 04 (Louvered oak & lime-wash interior)
-        └── material_detail.jpg # Commission 05 (Travertine, concrete, blackened steel)
-```
+- The guide text, illustrations and questions live in `index.html`. Each article supplies the label for its navigation link. Preserve the stage IDs so shared links keep working. The payment split, timeline and visit allowance are examples. Confirm them with the studio when updating the guide.
+- `css/home.css` and `js/home.js` handle the gallery, guide, enlarged drawings and reduced motion. The other pages share `css/style.css`, `css/components.css`, `js/theme.js` and `js/app.js`.
+- `about.html` covers the studio philosophy. `founder.html` introduces Abin. `work.html` uses the project and materials data in `js/app.js`.
+- `contact.html` opens a prefilled WhatsApp draft. The visitor sends it from WhatsApp. The site has no submission database.
+- WebP images live in `assets/images/`. Gallery images use a full version and a 720-pixel version with a `-720.webp` suffix. Keep the image widths in the HTML and gallery script in sync with replacements. Fonts and their licences are in `assets/fonts/`.
 
----
-
-## 🎨 Design System & Visual Features
-
-- **Atmospheric Texture:** Custom subtle Japanese washi paper and morning sunlight leaf shadow overlay inspired by the studio's brand aesthetic.
-- **Dual Visual Modes:**
-  - **Linen / Paper Mode (Default):** Warm architectural ecru and lime plaster palette.
-  - **Nocturne Mode:** Deep slate, charcoal, and warm bronze highlights.
-- **Live Studio Telemetry:** Real-time Kyoto studio time indicator.
-- **Interactive Shu-Ha-Ri Philosophy Explorer:** Interactive 3-stage switcher detailing the studio's design methodology.
-- **Project Dossier Lightbox:** Full architectural specs (area, site, materials, completion, architectural philosophy) for every project.
-- **Tactile Materiality Archive:** Interactive material swatches (Roman Travertine, Board-Formed Concrete, White Oak, Basalt Stone).
-- **Commission Brief Builder:** Multi-step client inquiry system.
-
----
-
-## 🔄 Adding Your Project Assets (For Subsequent Iterations)
-
-When you are ready to add your official studio project photos:
-
-1. Place your high-resolution render or photo files in `assets/images/`.
-2. Update the filename references in `index.html` and `PROJECT_DATABASE` in `js/app.js`.
-3. The official logo is preserved in `assets/brand/` as both vector (`logo.svg`) and transparent high-res PNG (`logo-dark.png`, `logo-light.png`).
-
----
-
-## 🚀 Running Locally
-
-Because this is a pure static website with zero dependencies:
-
-- **Option A:** Double-click `index.html` to open it directly in any modern browser.
-- **Option B (Recommended for live preview):** Run a local web server:
-  ```bash
-  python -m http.server 3000
-  ```
-  Then visit `http://localhost:3000` in your browser.
+When editing the guide, open a stage link directly and check the navigation, illustrations and contact path at phone and desktop widths in both themes.
