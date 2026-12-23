@@ -4,7 +4,20 @@
    Universal Cross-Device Responsive System (Android, iOS, macOS, Windows, Linux)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&family=Outfit:wght@200;300;400;500;600&family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap');
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
   /* Safe Area Insets for iOS & Android Notches */
@@ -23,10 +36,10 @@
   
   --text-primary: #1E1C1A;
   --text-secondary: #5C5852;
-  --text-muted: #8E8980;
+  --text-muted: #70695e;
   --text-inverse: #F8F6F1;
   
-  --accent-gold: #B89260;
+  --accent-gold: #896338;
   --accent-bronze: #8C6A43;
   --accent-stone: #3A3632;
   --accent-glow: rgba(184, 146, 96, 0.15);
@@ -63,7 +76,7 @@
   
   --text-primary: #F5F3ED;
   --text-secondary: #AAA59B;
-  --text-muted: #6B6760;
+  --text-muted: #ada697;
   --text-inverse: #121110;
   
   --accent-gold: #D6B27D;
@@ -109,7 +122,7 @@ body {
 body.menu-open,
 body.modal-open {
   overflow: hidden !important;
-  touch-action: none !important;
+  overscroll-behavior: contain;
 }
 
 /* Scrollbar for desktop */
@@ -128,49 +141,6 @@ body.modal-open {
   ::-webkit-scrollbar-thumb:hover {
     background: var(--accent-gold);
   }
-}
-
-.bg-ambient-texture {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: url('../assets/images/paper_texture.jpg');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.32;
-  mix-blend-mode: multiply;
-  transition: opacity var(--transition-normal);
-}
-
-[data-theme="dark"] .bg-ambient-texture {
-  opacity: 0.05;
-  mix-blend-mode: screen;
-}
-
-.architectural-grid {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-@media (max-width: 768px) {
-  .architectural-grid {
-    display: none;
-  }
-}
-
-.grid-line {
-  width: 1px;
-  height: 100%;
-  background: var(--border-subtle);
-  opacity: 0.6;
 }
 
 .kanji-watermark {
