@@ -56,10 +56,10 @@ function initGuide() {
   const guide = document.querySelector('.guide');
   const stages = [...guide.querySelectorAll('.stage')];
   const nav = guide.querySelector('.stage-index');
-  const pager = guide.querySelector('.pager');
-  const back = pager.querySelector('.previous');
-  const next = pager.querySelector('.forward');
-  let current = 0;
+  const art = guide.querySelector('.stage-art');
+  const figures = stages.map(stage => stage.querySelector('figure'));
+  const wide = window.matchMedia('screen and (min-width: 761px) and (min-height: 540px)');
+  let current = -1;
 
   const links = stages.map((stage, i) => {
     const link = document.createElement('a');
@@ -67,83 +67,87 @@ function initGuide() {
     link.href = '#' + stage.id;
     link.textContent = stage.dataset.label;
     link.setAttribute('aria-label', 'Step ' + (i + 1) + ', ' + stage.querySelector('h3').textContent);
-    link.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      choose(i);
-    });
     nav.append(link);
     return link;
   });
-
-  function show(index) {
-    current = index;
-    stages.forEach((stage, i) => {
-      stage.hidden = i !== index;
-      if (i === index) links[i].setAttribute('aria-current', 'step');
-      else links[i].removeAttribute('aria-current');
-    });
-    pager.querySelector('.counter').textContent = 'Step ' + (index + 1) + ' of ' + stages.length;
-    back.disabled = index === 0;
-    next.textContent = index === stages.length - 1 ? 'FAQs ↓' : 'Next →';
-  }
-
-  function choose(index) {
-    show(index);
-    history.replaceState(null, '', '#' + stages[index].id);
-    stages[index].querySelector('h3').focus({preventScroll: true});
-    guide.scrollIntoView({block: 'start'});
-  }
-
-  function readHash() {
-    const index = stages.findIndex(s => '#' + s.id === location.hash);
-    if (index >= 0) {
-      show(index);
-      guide.scrollIntoView({block: 'start', behavior: 'instant'});
-    }
-  }
-  back.addEventListener('click', () => choose(current - 1));
-  next.addEventListener('click', () => {
-    if (current < stages.length - 1) choose(current + 1);
-    else location.hash = 'questions';
-  });
-  // Start the drawing as it enters view, even when reached by scrolling.
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        entry.target.classList.toggle('in-view', entry.isIntersecting);
-      }
-    }, { threshold: 0.2 });
-    stages.forEach(stage => observer.observe(stage.querySelector('figure')));
-  }
   nav.hidden = false;
-  pager.hidden = false;
-  show(0);
-  readHash();
-  window.addEventListener('load', readHash, { once: true });
-  window.addEventListener('hashchange', readHash);
+
+  function update() {
+    frame = 0;
+    const bounds = guide.getBoundingClientRect();
+    if (current >= 0 && (bounds.bottom <= 0 || bounds.top >= innerHeight)) return;
+
+    // Switch when the next chapter reaches the middle of the reading area.
+    const top = nav.getBoundingClientRect().bottom;
+    const line = top + (innerHeight - top) * (wide.matches ? 0.5 : 0.35);
+    let active = 0;
+    while (active + 1 < stages.length && stages[active + 1].getBoundingClientRect().top <= line) {
+      active++;
+    }
+    if (active === current) return;
+    current = active;
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+      // Keep neighbouring drawings ready to crossfade without loading every photo.
+      figures[i].hidden = wide.matches && Math.abs(i - active) > 1;
+      figures[i].inert = wide.matches && i !== active;
+      stages[i].classList.toggle('current', i === active);
+    });
+  }
+
+  let frame = 0;
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function layout() {
+    // Reuse each drawing, including its zoom control, in either layout.
+    figures.forEach((figure, i) => {
+      if (wide.matches) art.append(figure);
+      else stages[i].prepend(figure);
+    });
+    guide.classList.toggle('pinned', wide.matches);
+    current = -1;
+    update();
+  }
+
+  layout();
+  wide.addEventListener('change', layout);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  new ResizeObserver(schedule).observe(guide);
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('in-view', entry.intersectionRatio >= 0.15);
+    }
+  }, { threshold: 0.15 });
+  figures.forEach(figure => observer.observe(figure));
 }
 
-// Move the original figure so SVG pattern IDs stay unique in the document.
+// Move the original illustration so SVG pattern IDs stay unique in the document.
 function initZoom() {
   const dialog = document.querySelector('.enlarged');
   const magnifier = dialog.querySelector('.magnifier');
+  const enlarged = magnifier.querySelector('figure');
   const zoom = document.createElement('button');
   zoom.className = 'zoom';
   zoom.type = 'button';
   zoom.textContent = '⤢';
   zoom.setAttribute('aria-label', 'Enlarge illustration');
-  document.querySelectorAll('.stage figure').forEach(figure => {
+  document.querySelectorAll('.guide figure').forEach(figure => {
     const trigger = zoom.cloneNode(true);
     figure.append(trigger);
     trigger.addEventListener('click', () => {
-      const stage = figure.parentElement;
-      magnifier.append(figure);
+      const illustration = figure.querySelector('svg, img');
+      enlarged.append(illustration, figure.querySelector('figcaption').cloneNode(true));
       dialog.showModal();
       magnifier.scrollLeft = (magnifier.scrollWidth - magnifier.clientWidth) / 2;
       document.body.classList.add('modal-open');
       dialog.addEventListener('close', () => {
-        stage.prepend(figure);
+        figure.prepend(illustration);
+        enlarged.replaceChildren();
         document.body.classList.remove('modal-open');
         trigger.focus({preventScroll: true});
       }, {once: true});

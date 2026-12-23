@@ -20,8 +20,8 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=3.0.0">
   <link rel="stylesheet" href="css/components.css?v=3.0.0">
-  <link rel="stylesheet" href="css/home.css">
-  <script defer src="js/home.js"></script>
+  <link rel="stylesheet" href="css/home.css?v=4">
+  <script defer src="js/home.js?v=4"></script>
 </head>
 <body>
 
@@ -134,11 +134,12 @@
           <p>Follow a project from the first conversation to the building site. Each design stage ends with a Google Meet call to review the work, make changes and get your approval.</p>
         </div>
         <dialog class="enlarged" aria-label="Enlarged drawing">
-          <div class="magnifier"></div>
+          <div class="magnifier"><figure></figure></div>
           <form method="dialog"><button aria-label="Close enlarged view">×</button></form>
         </dialog>
         <div class="guide">
           <nav aria-label="Project stages" class="stage-index" hidden></nav>
+          <div class="stage-art"></div>
           <div class="stage-pages">
             <article class="stage" data-label="Brief" id="stage-1">
               <figure>
@@ -366,11 +367,6 @@
                 <p>Coordinate access with your contractor. Review outstanding items with the team and settle the final instalment at completion.</p>
               </div>
             </article>
-          </div>
-          <div class="pager" hidden>
-            <button class="previous" type="button">← &nbsp; Previous</button>
-            <span class="counter" aria-live="polite"></span>
-            <button class="forward" type="button">Next &nbsp; →</button>
           </div>
         </div>
       </section>
