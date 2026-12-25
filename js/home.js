@@ -94,6 +94,10 @@ function initGuide() {
       figures[i].inert = wide.matches && i !== active;
       stages[i].classList.toggle('current', i === active);
     });
+    if (nav.scrollWidth > nav.clientWidth && links[active]) {
+      const targetLeft = links[active].offsetLeft - (nav.clientWidth - links[active].clientWidth) / 2;
+      nav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
   }
 
   let frame = 0;
