@@ -130,17 +130,83 @@ function initPortfolioFilters() {
    6. PROJECT DOSSIER MODAL / LIGHTBOX
    -------------------------------------------------------------------------- */
 const PROJECT_DATABASE = {
-  'prj-solis': {
-    title: 'Villa Solis & Colonnade',
-    tag: 'Private Residence & Colonnade',
-    location: 'Coastal Cliffside',
-    year: '2025',
-    area: '920 m²',
-    materials: 'Unfilled Roman Travertine, Fair-Faced Concrete, Low-Iron Glass',
+  'prj-hilite-olympus': {
+    title: 'Hilite Olympus Residence',
+    tag: 'Bespoke Residence & Interiors',
+    location: 'Hilite City, Calicut',
+    year: '2026',
+    area: 'Custom Interior Suite',
+    materials: 'Suspended Brass Shelving, Fluted Wainscoting, Concealed Warm LED',
     leadArchitect: 'Abin Thomas / shu.ha.ri',
-    image: 'assets/images/hero_villa.webp',
-    description: 'A monolithic private villa sculpted into the natural landscape. Villa Solis juxtaposes classical arched colonnade architecture with daring cantilevered structural engineering. The central infinity pool extends 14 meters over the volcanic stone foundation without visible structural pillars, dissolving the boundary between human refuge and the horizon.',
-    quote: 'Architecture at the precipice of earth and sky—mastering the weight of stone to frame weightlessness.'
+    image: 'assets/images/studio/hilite_olympus_3d.webp',
+    video: 'assets/videos/hilite_olympus_3d.mp4',
+    description: 'Designed at Hilite City in Calicut, this residence elevates calm classical wainscoting with contemporary floating millwork, brass rod shelving, and concealed architectural lighting tuned for evening warmth.',
+    quote: 'Every molding, brass rod, and shadow line visualized in 3D before the first joinery cut.'
+  },
+  'prj-hilite-suite': {
+    title: 'Hilite Olympus Master Suite',
+    tag: 'Interior Architecture & Lighting',
+    location: 'Hilite City, Calicut',
+    year: '2026',
+    area: 'Private Suite',
+    materials: 'Wall Panelling, Damask Acoustic Insert, Warm Brass Sconces, Teak Ceiling Fan',
+    leadArchitect: 'Abin Thomas / shu.ha.ri',
+    image: 'assets/images/studio/hilite_suite_3d.webp',
+    video: 'assets/videos/hilite_suite_3d.mp4',
+    description: 'A quiet private suite crafted around balanced symmetry—pairing cove-lit coffered ceilings and bespoke wall moldings with warm sconce illumination and custom timber console cabinetry.',
+    quote: 'Restrained ornament and soft indirect light calibrated for deep stillness.'
+  },
+  'prj-vistara': {
+    title: 'Vistara Residence',
+    tag: 'Residential Architecture · Sloping Site',
+    location: 'Elevated Contour Site',
+    year: '2026',
+    area: '5,000 Sq. Ft.',
+    materials: 'Terracotta Pitched Roof, Arched Masonry Openings, Fair-Faced Plaster',
+    leadArchitect: 'Abin Thomas / shu.ha.ri',
+    image: 'assets/images/studio/vistara_ipad_3d.webp',
+    video: 'assets/videos/vistara_bim_site.mp4',
+    description: 'A 5,000 sq. ft. contemporary residence shaped in harmony with sloping terrain. Clean geometric volumes, arched upper openings, and seamless indoor-outdoor thresholds are verified directly on site against live 3D models.',
+    quote: 'Responding to natural contours so the house feels grounded, open, and connected to the land.'
+  },
+  'prj-one-anthem': {
+    title: 'One Anthem Residence',
+    tag: 'Completed Home · Living & Dining',
+    location: 'Calicut',
+    year: 'Completed',
+    area: 'Three-Bedroom Residence',
+    materials: 'Carved Teakwood Pillar, Brass Shelving & Pendant Lamps, Natural Rugs',
+    leadArchitect: 'Abin Thomas / shu.ha.ri',
+    image: 'assets/images/studio/one_anthem_living.webp',
+    video: 'assets/videos/one_anthem_teak.mp4',
+    description: 'A timeless traditional three-bedroom home in Calicut celebrated 1.5 years after handover—uniting the warmth of carved teakwood craftsmanship with serene everyday comfort.',
+    quote: 'From the first conversation to the final touches, crafted for enduring client joy.'
+  },
+  'prj-ulccs': {
+    title: 'ULCCS Apartments Interior',
+    tag: 'Traditional Craft & Joinery',
+    location: 'Calicut',
+    year: 'Completed',
+    area: 'Residential Interior',
+    materials: 'Teak Wood, Woven Cane Rattan, Antique Brass Pendants',
+    leadArchitect: 'Abin Thomas / shu.ha.ri',
+    image: 'assets/images/studio/ulccs_dining.webp',
+    video: 'assets/videos/ulccs_teak_interior.mp4',
+    description: 'A timeless interior at ULCCS Apartments in Calicut featuring handcrafted teak columns, woven rattan wardrobes, brass dining pendants, and antique finishes.',
+    quote: 'Where regional craftsmanship meets calm, classic proportion.'
+  },
+  'prj-shristi': {
+    title: 'Project Shristi',
+    tag: 'Site Execution & Structural Framing',
+    location: 'Calicut Studio Commission',
+    year: '2026',
+    area: 'Private Residence',
+    materials: 'Exposed Brick Masonry, Cantilevered Concrete Chajjas, Steel Reinforcement',
+    leadArchitect: 'Abin Thomas / shu.ha.ri',
+    image: 'assets/images/studio/shristi_site.webp',
+    video: 'assets/videos/shristi_aerial_site.mp4',
+    description: 'Captured during structural execution—featuring sweeping cantilevered overhangs, brick masonry framing, and hands-on roof slab inspections led directly by Abin Thomas on site.',
+    quote: 'Rigorous on-site slab and reinforcement reviews keep structure faithful to the design.'
   },
   'prj-courtyard': {
     title: 'The Zen Courtyard House',
@@ -151,44 +217,8 @@ const PROJECT_DATABASE = {
     materials: 'Unfilled Travertine, Hand-Chiseled Stone, Indigenous Flora',
     leadArchitect: 'Abin Thomas / shu.ha.ri',
     image: 'assets/images/courtyard_aerial.webp',
-    description: 'Designed around an austere central quadrangle, this residence blends tropical courtyard ventilation with traditional minimalist pavilions. An illuminated arched arcade shields the private quarters while a 25-meter azure lap pool reflects the shifting monsoon sky throughout the solar cycle.',
+    description: 'Designed around an austere central quadrangle, this residence blends tropical courtyard ventilation with traditional minimalist pavilions. An illuminated arched arcade shields the private quarters while a 25-meter azure lap pool reflects the shifting sky throughout the solar cycle.',
     quote: 'A sanctuary turned inward, orchestrating shadow, stone, and the tranquil sound of water.'
-  },
-  'prj-twilight': {
-    title: 'Monolith at Twilight',
-    tag: 'Linear Pavilion & Open Fields',
-    location: 'Highland Foothills',
-    year: '2026',
-    area: '640 m²',
-    materials: 'Board-Formed Concrete, Smoked Dark Oak, Basalt Hearth',
-    leadArchitect: 'Abin Thomas / shu.ha.ri',
-    image: 'assets/images/exterior_twilight.webp',
-    description: 'An elongated, low-profile horizontal monolith that defers completely to the vast open green landscape. Floor-to-ceiling glass pavilions emit warm amber illumination against the dark silhouette of the surrounding hills. Featuring a sunken outdoor basalt stone fire lounge and silent black mirror pool.',
-    quote: 'Pure horizontality that quietly anchors itself within the topography.'
-  },
-  'prj-shadows': {
-    title: 'Pavilion of Shadows & Oak',
-    tag: 'Interior Architecture & Louvers',
-    location: 'Forest Edge Sanctuary',
-    year: '2025',
-    area: '510 m²',
-    materials: 'White Oak Slats, Natural Lime-Wash Plaster, Cast Concrete',
-    leadArchitect: 'Abin Thomas / shu.ha.ri',
-    image: 'assets/images/interior_shadows.webp',
-    description: 'An exercise in delicate wabi-sabi aesthetics and natural light choreography. Wooden ceiling louvers filter sunlight into dancing botanical silhouettes across hand-troweled lime-wash plaster. A sunken lounge floor with recessed floor illumination fosters deep stillness.',
-    quote: 'Space that is not merely built, but tuned like an acoustic instrument for daylight and shadow.'
-  },
-  'prj-tectonics': {
-    title: 'Tectonic Materiality Study',
-    tag: 'Material Laboratory & Joinery',
-    location: 'Chevarambalam Atelier, Calicut',
-    year: '2024',
-    area: 'Detail Craft',
-    materials: 'Unfilled Roman Travertine, Board-Formed Concrete, Blackened Steel',
-    leadArchitect: 'Abin Thomas / shu.ha.ri',
-    image: 'assets/images/material_detail.webp',
-    description: 'The essence of Shu: returning to material truth. Here, board-formed concrete retaining its natural wood grain meets porous Roman travertine through an unadorned blackened steel reveal. No decorative trims or disguises—only precision tolerances down to the millimeter.',
-    quote: 'Down to the final stone—every joint reflects intentionality and mastery.'
   }
 };
 
@@ -213,8 +243,26 @@ function initProjectModal() {
     document.getElementById('modalProjectMaterials').textContent = data.materials;
     document.getElementById('modalProjectDesc').textContent = data.description;
     document.getElementById('modalProjectQuote').textContent = '"' + data.quote + '"';
-    document.getElementById('modalProjectImg').src = data.image;
-    document.getElementById('modalProjectImg').alt = data.title;
+    const modalImg = document.getElementById('modalProjectImg');
+    const modalVideo = document.getElementById('modalProjectVideo');
+    if (data.video && modalVideo) {
+      modalVideo.src = data.video;
+      modalVideo.poster = data.image || '';
+      modalVideo.hidden = false;
+      if (modalImg) modalImg.hidden = true;
+      modalVideo.play?.().catch(() => {});
+    } else {
+      if (modalVideo) {
+        modalVideo.pause?.();
+        modalVideo.removeAttribute('src');
+        modalVideo.hidden = true;
+      }
+      if (modalImg) {
+        modalImg.hidden = false;
+        modalImg.src = data.image;
+        modalImg.alt = data.title;
+      }
+    }
 
     opener = document.getElementById(projectId);
     backdrop.classList.add('open');
@@ -225,6 +273,8 @@ function initProjectModal() {
   }
 
   function closeProject() {
+    const modalVideo = document.getElementById('modalProjectVideo');
+    if (modalVideo) modalVideo.pause?.();
     backdrop.classList.remove('open');
     opener?.focus({preventScroll: true});
     backdrop.setAttribute('aria-hidden', 'true');

@@ -61,7 +61,7 @@ test('All local href, src, and srcset references resolve to files on disk', () =
   const broken = [];
   for (const page of HTML_PAGES) {
     const html = read(page);
-    for (const m of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
+    for (const m of html.matchAll(/\b(?:href|src|poster)=["']([^"']+)["']/g)) {
       const target = m[1].split('?')[0].split('#')[0];
       if (!target || /^(?:https?:|tel:|mailto:)/i.test(target)) continue;
       if (!fs.existsSync(path.join(ROOT, target))) broken.push(`${page}: ${m[1]}`);
@@ -279,4 +279,14 @@ test('Scroll animation initGuide builds 13 stage rail links and switches active 
   assert.equal(stageEls[7].classList.contains('current'), true);
   assert.equal(stageEls[7]._figure.inert, false);
   assert.equal(stageEls[0]._figure.inert, true);
+});
+
+test('Work page commissions and dossier database match real studio media', () => {
+  const workHtml = read('work.html');
+  const appCode = read('js/app.js');
+  const cardIds = [...workHtml.matchAll(/data-project-id="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(cardIds.length >= 6, 'Work page should feature at least 6 studio commissions');
+  for (const id of cardIds) {
+    assert.ok(appCode.includes(`'${id}':`), `PROJECT_DATABASE must define ${id}`);
+  }
 });

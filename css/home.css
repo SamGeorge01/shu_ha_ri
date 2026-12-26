@@ -198,7 +198,7 @@ main h2 { font-size: clamp(2.8rem, 5vw, 5.4rem); }
 }
 .stage-art figure[inert] { opacity: 0; pointer-events: none; }
 .stage-art figure:not([inert]) { z-index: 1; }
-figure img, .drawing { width: 100%; height: 100%; object-fit: cover; }
+figure img, figure video, .drawing { width: 100%; height: 100%; object-fit: cover; display: block; }
 .drawing { display: block; height: 93%; padding: 2%; }
 .ink, .zones { fill: none; stroke: #544f43; stroke-width: 1.1; stroke-linejoin: round; }
 .zones { fill-opacity: .9; }
@@ -270,7 +270,7 @@ details[open] summary::after { content: '−'; }
       animation-range: entry 0% entry 65%;
     }
   }
-  .guide:not(.pinned) .in-view img { animation: emerge .45s ease-out; }
+  .guide:not(.pinned) .in-view img, .guide:not(.pinned) .in-view video { animation: emerge .45s ease-out; }
   .in-view:not([inert]) .zones > * {
     transform-origin: center;
     transform-box: fill-box;
@@ -357,7 +357,7 @@ details[open] summary::after { content: '−'; }
 .enlarged .zoom { display: none; }
 .magnifier { overflow: auto; overscroll-behavior: contain; }
 .enlarged figure { width: min(96vw, 126dvh); aspect-ratio: 1.4; }
-.enlarged img { object-fit: contain; }
+.enlarged img, .enlarged video { object-fit: contain; }
 .enlarged .drawing { padding: 0; }
 @media (max-width: 760px) {
   .zoom { top: auto; bottom: 0; right: 0; }

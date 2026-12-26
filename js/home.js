@@ -9,9 +9,9 @@ function setSource(image, name) {
 function initShowcase() {
   const gallery = document.querySelector('.gallery');
   const projects = [
-    ['hero_villa', 'prj-solis', 'Villa Solis & Colonnade', 'A cantilevered pool overlooking the coast at sunset'],
-    ['courtyard_aerial', 'prj-courtyard', 'The Zen Courtyard House', 'An aerial view of a courtyard garden and long pool'],
-    ['exterior_twilight', 'prj-twilight', 'Monolith at Twilight', 'A glass pavilion against the mountains at dusk']
+    ['hero_villa', 'prj-courtyard', 'Villa Solis & Colonnade', 'A cantilevered pool overlooking the coast at sunset', 'assets/images/hero_villa'],
+    ['courtyard_aerial', 'prj-courtyard', 'The Zen Courtyard House', 'An aerial view of a courtyard garden and long pool', 'assets/images/courtyard_aerial'],
+    ['vistara_ipad_3d', 'prj-vistara', 'Vistara Residence', 'Architect comparing the 3D digital model against the hillside residence on site', 'assets/images/studio/vistara_ipad_3d']
   ];
   let selected = 0;
   let visible = 0;
@@ -22,11 +22,15 @@ function initShowcase() {
     selected = index;
     if (index === visible) return;
 
-    const [file, id, title, alt] = projects[index];
+    const [, id, title, alt, basePath] = projects[index];
     const image = new Image();
     image.className = 'showcase-image enter';
     image.alt = alt;
-    setSource(image, file);
+    if (basePath.includes('/studio/')) {
+      image.src = basePath + '.webp';
+    } else {
+      setSource(image, basePath.replace('assets/images/', ''));
+    }
     try {
       await image.decode();
     } catch {
@@ -93,6 +97,11 @@ function initGuide() {
       figures[i].hidden = wide.matches && Math.abs(i - active) > 1;
       figures[i].inert = wide.matches && i !== active;
       stages[i].classList.toggle('current', i === active);
+      const vid = figures[i].querySelector?.('video');
+      if (vid) {
+        if (i === active) vid.play?.().catch(() => {});
+        else vid.pause?.();
+      }
     });
     if (nav.scrollWidth > nav.clientWidth && links[active]) {
       const targetLeft = links[active].offsetLeft - (nav.clientWidth - links[active].clientWidth) / 2;
@@ -144,12 +153,18 @@ function initZoom() {
     const trigger = zoom.cloneNode(true);
     figure.append(trigger);
     trigger.addEventListener('click', () => {
-      const illustration = figure.querySelector('svg, img');
+      const illustration = figure.querySelector('svg, img, video');
+      const wasControls = illustration.tagName === 'VIDEO' ? illustration.controls : false;
+      if (illustration.tagName === 'VIDEO') {
+        illustration.controls = true;
+        illustration.play?.().catch(() => {});
+      }
       enlarged.append(illustration, figure.querySelector('figcaption').cloneNode(true));
       dialog.showModal();
       magnifier.scrollLeft = (magnifier.scrollWidth - magnifier.clientWidth) / 2;
       document.body.classList.add('modal-open');
       dialog.addEventListener('close', () => {
+        if (illustration.tagName === 'VIDEO') illustration.controls = wasControls;
         figure.prepend(illustration);
         enlarged.replaceChildren();
         document.body.classList.remove('modal-open');
