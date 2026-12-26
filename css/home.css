@@ -115,20 +115,27 @@ main h2 { font-size: clamp(2.8rem, 5vw, 5.4rem); }
   top: var(--header);
   z-index: 3;
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
   height: var(--rail);
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border-medium);
 }
+.stage-index::-webkit-scrollbar { display: none; }
 .stage-index a {
+  flex: 1 0 auto;
+  min-width: 72px;
+  padding-inline: 6px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  font-size: .96rem;
+  font-size: .78rem;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
   position: relative;
 }
 .stage-index a::before {
@@ -191,7 +198,7 @@ main h2 { font-size: clamp(2.8rem, 5vw, 5.4rem); }
 }
 .stage-art figure[inert] { opacity: 0; pointer-events: none; }
 .stage-art figure:not([inert]) { z-index: 1; }
-figure img, .drawing { width: 100%; height: 100%; object-fit: cover; }
+figure img, figure video, .drawing { width: 100%; height: 100%; object-fit: cover; display: block; }
 .drawing { display: block; height: 93%; padding: 2%; }
 .ink, .zones { fill: none; stroke: #544f43; stroke-width: 1.1; stroke-linejoin: round; }
 .zones { fill-opacity: .9; }
@@ -207,7 +214,28 @@ figcaption {
   color: #574f41;
 }
 .stage-copy h3 { font-size: clamp(2rem, 3.1vw, 3.3rem); margin: 0 0 20px; line-height: 1.14; }
-.stage-copy h4 { margin: 24px 0 5px; color: var(--accent-gold); }
+.stage-copy h4 { margin: 24px 0 6px; color: var(--accent-gold); }
+.stage-copy ul {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  color: var(--text-secondary);
+  max-width: 58ch;
+}
+.stage-copy li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.stage-copy li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-gold);
+}
 .practical { background: var(--bg-secondary); }
 .questions { grid-template-columns: .86fr 1.14fr; }
 .questions h2 + p { margin-top: 24px; max-width: 39ch; }
@@ -242,7 +270,7 @@ details[open] summary::after { content: '−'; }
       animation-range: entry 0% entry 65%;
     }
   }
-  .guide:not(.pinned) .in-view img { animation: emerge .45s ease-out; }
+  .guide:not(.pinned) .in-view img, .guide:not(.pinned) .in-view video { animation: emerge .45s ease-out; }
   .in-view:not([inert]) .zones > * {
     transform-origin: center;
     transform-box: fill-box;
@@ -267,8 +295,8 @@ details[open] summary::after { content: '−'; }
   .gallery-caption { gap: 16px; margin-right: 6px; }
   .stage { grid-template-columns: 1fr 1fr; }
   .guide { --header: calc(var(--header-height-mobile) + var(--sat)); }
-  .stage-index a { font-size: .85rem; }
-  .stage-copy p { font-size: .94rem; }
+  .stage-index a { font-size: .72rem; min-width: 64px; }
+  .stage-copy p, .stage-copy li { font-size: .94rem; }
 }
 @media (max-width: 760px) {
   .cover { min-height: clamp(560px, 81svh, 800px); padding-block: 46px 24px; }
@@ -287,8 +315,9 @@ details[open] summary::after { content: '−'; }
   .chapter-head, .stage, .questions { grid-template-columns: 1fr; gap: 24px; }
   .chapter-head { margin-bottom: 24px; }
   .guide { --rail: 48px; }
-  .stage-index a { align-items: center; font-size: 0; gap: 0; }
-  .stage-index a::before { margin: 0; font-size: .92rem; }
+  .stage-index { display: grid; grid-template-columns: repeat(13, 1fr); overflow: hidden; }
+  .stage-index a { align-items: center; min-width: 0; padding-inline: 0; font-size: 0; gap: 0; }
+  .stage-index a::before { margin: 0; font-size: .74rem; }
   .stage-index a[aria-current] { background: var(--bg-secondary); }
   .stage figure { aspect-ratio: auto; height: clamp(215px, 63vw, 355px); }
   .stage-copy h3 { margin-bottom: 14px; }
@@ -328,7 +357,7 @@ details[open] summary::after { content: '−'; }
 .enlarged .zoom { display: none; }
 .magnifier { overflow: auto; overscroll-behavior: contain; }
 .enlarged figure { width: min(96vw, 126dvh); aspect-ratio: 1.4; }
-.enlarged img { object-fit: contain; }
+.enlarged img, .enlarged video { object-fit: contain; }
 .enlarged .drawing { padding: 0; }
 @media (max-width: 760px) {
   .zoom { top: auto; bottom: 0; right: 0; }
